@@ -12,6 +12,23 @@ Status: PLANNED. Checkpoint/export absent; no job submitted and no results. This
 - Preparation:104-view capped source reservoirs, family-balanced regular80% + verified historical FindIt36 20%, no synthetic examples. Dataset build and media proof passed; not an exact replay of historical best-localizer training.
 - Evaluator protocol code: `830b40bb3b6755e087dbd6fd18ddeb34191eb148`; actual launcher checkout revision will be captured at submission.
 
+## Prepared export command — only after the completed checkpoint is observed
+
+This command is prepared, not executed. Confirm checkpoint metadata and a logged update after step1000, and inspect jobs/output before submission.
+
+```bash
+cd /leonardo_work/EUHPC_E07_125/nas/jupiter-localization-native-export
+test "$(git rev-parse HEAD)" = 763a9791f096575790efc30de6be5fb278d041de
+export LOCALIZATION_CHECKPOINT=/leonardo_scratch/large/userexternal/auselis0/jupiter-based-vlm-training-runs/native80-findit20-0006-v002/checkpoints/checkpoint-step-1000
+export LOCALIZATION_BASE=/leonardo_scratch/large/userexternal/auselis0/elliot-sft-recovery/models/sft25k/acde5302988caa102c2ec489c84c9712b341dc86
+export LOCALIZATION_EXPORT=/leonardo_scratch/large/userexternal/auselis0/jupiter-based-vlm-training-runs/native80-findit20-0006-v002/hf_export-step1000
+sbatch --parsable --job-name=loc-native-export1000 \
+ --output=/leonardo_scratch/large/userexternal/auselis0/jupiter-based-vlm-training-runs/native80-findit20-0006-v002/export1000-%j.log \
+ scripts/export_localization_native_leo.sh
+```
+
+Require `hf_export-step1000/DCP_EXPORT_VERIFIED.json` with status PASS before the inference command below. Record the actual export job ID in this receipt.
+
 ## Prepared command — run after verified export
 
 ```bash
