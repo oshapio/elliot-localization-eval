@@ -1,6 +1,6 @@
 # 0016 — native80-findit20-step5000-routine850
 
-Status: SUBMITTED, job **66130453**, after completed BUILD_VERIFIED (CPU66130178, 0:0). Fresh training 66130377 → verified export 66130427 → evaluation 66130453. Earlier evaluation jobs were cancelled before inference.
+Status: PREPARED replacement evaluation, not submitted yet. New higher-priority training**66137968** → verified export**66138041** → this evaluation. Old chain66130377/66130427/66130453/66130465 was cancelled before any execution (all0:0, zero elapsed, no checkpoint/log). The prepared data, model settings and evaluator are unchanged.
 
 - Model: `/leonardo_scratch/large/userexternal/auselis0/jupiter-based-vlm-training-runs/native80-findit20-0006-v002/hf_export-step5000`. New original25k-initialized, all-module Muon localization campaign after 5000 updates; export validation required.
 - Tokenizer: original25k unextended 248077 vocabulary; processor assets from the same base.
@@ -24,7 +24,7 @@ export PROMPT_FAMILY=elliot-loc BATCH_SIZE=64 MAX_NEW_TOKENS=4096
 export EXPECTED_MANIFEST_SHA256=76d50a246b1e463af3ed258aa723d2ed5a249bafb10b3d402bf52b33df519bc1
 unset PYTHONPATH
 mkdir -p "$OUTPUT_DIR/logs"
-sbatch --parsable --dependency=afterok:66130427 --job-name=elliot-native0016 --time=02:00:00 \
+sbatch --parsable --dependency=afterok:66138041 --job-name=elliot-native0016 --time=02:00:00 \
  --output="$OUTPUT_DIR/logs/%x-%j.out" --error="$OUTPUT_DIR/logs/%x-%j.err" \
  orchestration/vllm_benchmark.sbatch
 ```
@@ -38,3 +38,7 @@ Retry: media proof passed for all 1,775,937 regular records / 5,406 TARs and 5,0
 Retry 2: preparation/media proof passed, but the campaign builder reused its family count when checking the final 100k FindIt dataset. That variable is corrected and regression-tested; jobs 66129825/66129826/66129829/66129835 cancelled before GPU execution. Next GPU submission waits for complete BUILD_VERIFIED.json from CPU66130178.
 
 Completed dataset build: CPU66130178, 0:0, 1,875,937 examples over eight indexed datasets, manifest SHA256 `a5193205d0d2f91b544f2c8033a1160222fbf85f3b96361a80c0c841c6eb4f84`. New training66130377 and export66130427 now follow this completed gate. No source views were dropped.
+
+## Queue replacement — no training/inference duplicated
+
+The in-place QoS update returned a permission error and retained the old effective priority despite changing the displayed name. Test-only fresh submissions estimated the higher-priority route this morning versus Dec11 for the low-priority route; these are not guaranteed reservations. The main was held and verified unstarted, all four old jobs were cancelled and verified terminal with zero elapsed, then exactly one unchanged training66137968 was submitted using qos_llm_prod. Its squeue/sprio priorities agree near268k. New export66138041 follows that job. Original25k initialization,32GPUs,allmodules,Muon,5000updates,1000saveinterval,12h limit and prepared manifest remain unchanged. Baseline0015 and supplemental pilot0018 are completed and will not be rerun.

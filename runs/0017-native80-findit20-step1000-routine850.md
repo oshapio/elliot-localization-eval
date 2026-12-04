@@ -2,7 +2,7 @@
 
 Status: PLANNED. Checkpoint/export absent; no job submitted and no results. This is an early quality check alongside the continuing 5000-update target, not a replacement for run0016.
 
-- Training: original generalist25k initialization, all LLM/ViT/projector modules trainable, Muon, production job66130377, training revision `a23224d`.
+- Training: original generalist25k initialization, all LLM/ViT/projector modules trainable, Muon, production job66137968, training revision `a23224d`.
 - DCP source: `/leonardo_scratch/large/userexternal/auselis0/jupiter-based-vlm-training-runs/native80-findit20-0006-v002/checkpoints/checkpoint-step-1000`. Before export, require `.metadata` and a later logged training update confirming checkpoint completion; the original checkpoint stays unchanged.
 - Export: private training revision `763a9791f096575790efc30de6be5fb278d041de`, `scripts/export_localization_native_leo.sh`. Set LOCALIZATION_CHECKPOINT to the DCP path above, LOCALIZATION_BASE to the original25k snapshot, and LOCALIZATION_EXPORT to the model path in the config. Export tensor shapes/finiteness and identical tokenizer/processor assets must pass before inference.
 - Config: [0017-native80-findit20-step1000-routine850.json](inputs/0017-native80-findit20-step1000-routine850.json).
@@ -49,3 +49,5 @@ sbatch --parsable --job-name=elliot-native0017 --time=02:00:00 \
 ```
 
 Exact export/inference job IDs, actual coverage, runtime and scores remain pending. Inspect jobs/output before submission; do not duplicate this evaluation.
+
+Production queue replacement: old66130377 cancelled with zero runtime before any checkpoint/log; identical higher-priority job66137968 now owns the same fresh output path. No step1000 export/evaluation has been submitted.
