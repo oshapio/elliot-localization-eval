@@ -1,10 +1,10 @@
 # 0014 — Original25k native-number full-FT pilot: smoke7
 
-Status: PLANNED. Training pilot attempt 66125994 is running; no export or evaluation result exists yet. The initial pilot 66125535 failed during precompile before any updates. This evaluation is a compatibility check, not an accuracy claim or the final full-suite evaluation.
+Status: SUBMITTED, job **66127525**. Training pilot 66125994 completed 20 updates (Slurm 0:0). Export job 66126647 passed validation: 761 finite tensors, matching shapes and identical tokenizer/processor assets. No evaluation result exists yet. The initial pilot 66125535 failed during precompile before any updates. This evaluation is a compatibility check, not an accuracy claim or the final full-suite evaluation.
 
 - Training repository: private `oshapio/jupiter-based-vlm-training`, branch `feat/localization-full-ft-native`, executed revision `5f660f10aae4f1ee035da3ef460bdfffa31bbc48`.
 - Model: original generalist25k initialized afresh, all components trainable, Muon, ordinary numeric coordinate answers. Planned source DCP: `/leonardo_scratch/large/userexternal/auselis0/jupiter-based-vlm-training-smokes/native-fullft-pilot-0005-v002/checkpoints/checkpoint-step-20`.
-- Export: training repository's `utils/dcp_to_hf.py`, with the nested image-processor asset fix, into the model path in [the config](inputs/0014-original25k-native-pilot.json). Export and tokenizer/processor identity validation remain pending.
+- Export: training repository's `utils/dcp_to_hf.py`, with the nested image-processor asset fix, into the model path in [the config](inputs/0014-original25k-native-pilot.json). Export and tokenizer/processor identity validation passed.
 - Tokenizer: original25k's unextended vocabulary (248077 tokens); training processor combines native Qwen processor configuration with that exact tokenizer. Shared generic-tokenizer IDs were checked; seven original-only tokens are preserved. No atomic coordinate vocabulary extension.
 - Evaluator protocol code: `830b40bb3b6755e087dbd6fd18ddeb34191eb148`; this record/config will be committed and pushed before submission.
 - Manifest: `manifests/smoke_manifest_7_v1.jsonl`, SHA256 `0ecb79959cf9e38e869781bcab9a1e3f2d879e4a35d9ba362b2a9c8acebb09ca`, 7 queries / 7 groups.
