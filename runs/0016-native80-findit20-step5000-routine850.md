@@ -1,6 +1,6 @@
 # 0016 — native80-findit20-step5000-routine850
 
-Status: RETRY PREPARED after verified media repair. Training job 66129825 → export 66129826 → replacement evaluation pending. Previous eval 66128203 was cancelled by failed preparation before any inference.
+Status: RETRY SUBMITTED, job **66129829**, after verified media repair. Training job 66129825 → export 66129826 → evaluation 66129829. Previous eval 66128203 was cancelled by failed preparation before any inference.
 
 - Model: `/leonardo_scratch/large/userexternal/auselis0/jupiter-based-vlm-training-runs/native80-findit20-0006-v002/hf_export-step5000`. New original25k-initialized, all-module Muon localization campaign after 5000 updates; export validation required.
 - Tokenizer: original25k unextended 248077 vocabulary; processor assets from the same base.
