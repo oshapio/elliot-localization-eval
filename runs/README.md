@@ -29,3 +29,5 @@ combining comparisons; no duplicate full inference has been submitted.
 | [0011](0011-qwen35-full-backfill.md) | qwen | complete 44-group coverage via backfill | Completed: 228133 / 44 groups / 0 errors (62812166) |
 | [0012](0012-rex-full-backfill.md) | rex-omni | complete 44-group coverage via backfill | Inference complete; combined scoring 43/44 groups; point/VisDrone missing (62812168) |
 | [0013](0013-grpo300-full.md) | Elliot GRPO v003 step 300 | fresh canonical full suite | Completed 0:0: 62986106; 228133 / 44 groups / 0 errors |
+
+| [0014](0014-original25k-native-pilot-smoke7.md) | original25k native full-FT pilot | smoke7 | Planned; waiting for pilot checkpoint/export |
