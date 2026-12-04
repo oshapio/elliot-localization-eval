@@ -1,0 +1,559 @@
+{
+  "historical_run": "093 worker-safe v006 mediaaudited",
+  "training_job": "59984237",
+  "manifest_sha256": "76d50a246b1e463af3ed258aa723d2ed5a249bafb10b3d402bf52b33df519bc1",
+  "scope": "Archived29-checkpoint curve with request/GT identity and score hashes verified. Current canonical CPU rescoring of7145 completed0:0 and family metrics match exactly; full per-group JSON parity inspection pending. Old atomic-token protocol differs from new native-number protocol. Not a controlled training ablation.",
+  "checkpoints": [
+    {
+      "step": 250,
+      "score_path": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/auto/worker-safe-v006-59984237-v5/step_0000250/scores/scores.json",
+      "scores_sha256": "86d88c38e566a477bdc4d562971e133c29ce7a3b81b2876f4a74e9d7e671e0d8",
+      "checkpoint": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/exports/worker-safe-v006-59984237-step250-sidecar/converted/torch/iter_0000250/mp_rank_00/model_optim_rng.pt",
+      "checkpoint_sha256": "9872b7a7db702e5e1dce471b3b3290720ab93123f9329d44d32c06eb8611f23d",
+      "samples": 850,
+      "errors": 0,
+      "requests_and_gt_match": true,
+      "family_macro": {
+        "common_detection": 0.6555729199111554,
+        "dense_detection": 0.3132185520617472,
+        "document_layout": 0.566922692210007,
+        "gui_grounding": 0.63,
+        "ocr_localization": 0.6363379509808634,
+        "pointing": 0.6928282156952265,
+        "referring": 0.8643774704346495
+      }
+    },
+    {
+      "step": 500,
+      "score_path": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/auto/worker-safe-v006-59984237-v5/step_0000500/scores/scores.json",
+      "scores_sha256": "6002fd8f3cced39a1fd25feb09345f185e2355c7d0a66f760bdce035d8e8d19d",
+      "checkpoint": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/exports/worker-safe-v006-59984237-step500-sidecar/converted/torch/iter_0000500/mp_rank_00/model_optim_rng.pt",
+      "checkpoint_sha256": "3af72141d8b12300a6d5ef59827c0941d457a3f975ed798de829ca3761b0b201",
+      "samples": 850,
+      "errors": 0,
+      "requests_and_gt_match": true,
+      "family_macro": {
+        "common_detection": 0.6531637342808946,
+        "dense_detection": 0.32051392705864046,
+        "document_layout": 0.5691992195619118,
+        "gui_grounding": 0.64,
+        "ocr_localization": 0.6335785607058299,
+        "pointing": 0.693906277440172,
+        "referring": 0.859498418490746
+      }
+    },
+    {
+      "step": 750,
+      "score_path": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/auto/worker-safe-v006-59984237-v5/step_0000750/scores/scores.json",
+      "scores_sha256": "eb2a664905d7cdc4b0c947c86376ed581db53e0f010f23dfc744edf689b76435",
+      "checkpoint": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/exports/worker-safe-v006-59984237-step750-sidecar/converted/torch/iter_0000750/mp_rank_00/model_optim_rng.pt",
+      "checkpoint_sha256": "107bb2b6eaef49c6ffcaabf64cc6db85d732c624b9da48db51163572f43b9557",
+      "samples": 850,
+      "errors": 0,
+      "requests_and_gt_match": true,
+      "family_macro": {
+        "common_detection": 0.6519411566040911,
+        "dense_detection": 0.3276729759203161,
+        "document_layout": 0.5649562107874684,
+        "gui_grounding": 0.64,
+        "ocr_localization": 0.6406977274793918,
+        "pointing": 0.6953944379988525,
+        "referring": 0.8852207659169599
+      }
+    },
+    {
+      "step": 1000,
+      "score_path": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/auto/worker-safe-v006-59984237-v5/step_0001000/scores/scores.json",
+      "scores_sha256": "a8c880943cb9c4688d284ede1c38906a233e410a1b61b9a9126404b7fd63a477",
+      "checkpoint": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/exports/worker-safe-v006-59984237-step1000-sidecar/converted/torch/iter_0001000/mp_rank_00/model_optim_rng.pt",
+      "checkpoint_sha256": "1314c67ef2022b1655d40fcb55283ee0b07166ed00b18ef8f977faf6c4efa483",
+      "samples": 850,
+      "errors": 0,
+      "requests_and_gt_match": true,
+      "family_macro": {
+        "common_detection": 0.6479122201400151,
+        "dense_detection": 0.31564133553714546,
+        "document_layout": 0.5607655221041222,
+        "gui_grounding": 0.64,
+        "ocr_localization": 0.6394820906393883,
+        "pointing": 0.6939140526031421,
+        "referring": 0.8876302724808772
+      }
+    },
+    {
+      "step": 1250,
+      "score_path": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/auto/worker-safe-v006-59984237-v5/step_0001250/scores/scores.json",
+      "scores_sha256": "f83a2563327f87bd7de2f0ebac057dff04d4d771e53bdf61b52d2159f69c5dee",
+      "checkpoint": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/exports/worker-safe-v006-59984237-step1250-sidecar/converted/torch/iter_0001250/mp_rank_00/model_optim_rng.pt",
+      "checkpoint_sha256": "a4ee02addca3032803933648e0752d6e8f00c160ab33f5dc4366ffb220cde4f7",
+      "samples": 850,
+      "errors": 0,
+      "requests_and_gt_match": true,
+      "family_macro": {
+        "common_detection": 0.6513178501475012,
+        "dense_detection": 0.34170627584950775,
+        "document_layout": 0.552488821880782,
+        "gui_grounding": 0.65,
+        "ocr_localization": 0.6374103834002015,
+        "pointing": 0.6879090588466956,
+        "referring": 0.8877067051510125
+      }
+    },
+    {
+      "step": 1500,
+      "score_path": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/auto/worker-safe-v006-59984237-v5/step_0001500/scores/scores.json",
+      "scores_sha256": "a7c73c42f1ce8465a296532f904a71f71db72fbc3bcb4cef903020d905f37b27",
+      "checkpoint": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/exports/worker-safe-v006-59984237-step1500-sidecar/converted/torch/iter_0001500/mp_rank_00/model_optim_rng.pt",
+      "checkpoint_sha256": "329c52f27634eee8922489d7484fb1cbec091384c3254ee460d2579ad389375e",
+      "samples": 850,
+      "errors": 0,
+      "requests_and_gt_match": true,
+      "family_macro": {
+        "common_detection": 0.6529459643825932,
+        "dense_detection": 0.332853784312809,
+        "document_layout": 0.560219865737158,
+        "gui_grounding": 0.65,
+        "ocr_localization": 0.641729220085663,
+        "pointing": 0.6800266058784245,
+        "referring": 0.8763777699567182
+      }
+    },
+    {
+      "step": 1750,
+      "score_path": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/auto/worker-safe-v006-59984237-v5/step_0001750/scores/scores.json",
+      "scores_sha256": "765fe1502bc137c449d874b644aaed6e77fbda26f357ea94e532702f9230ff2b",
+      "checkpoint": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/exports/worker-safe-v006-59984237-step1750-sidecar/converted/torch/iter_0001750/mp_rank_00/model_optim_rng.pt",
+      "checkpoint_sha256": "27bda5b8a847cd81e76b665c03b145203be39e87a142643bc1ca722f2ff3447e",
+      "samples": 850,
+      "errors": 0,
+      "requests_and_gt_match": true,
+      "family_macro": {
+        "common_detection": 0.656651437545996,
+        "dense_detection": 0.34617350718986,
+        "document_layout": 0.5739920959319722,
+        "gui_grounding": 0.64,
+        "ocr_localization": 0.6427998993267968,
+        "pointing": 0.6865187954334796,
+        "referring": 0.8725812022868312
+      }
+    },
+    {
+      "step": 2000,
+      "score_path": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/auto/worker-safe-v006-59984237-v5/step_0002000/scores/scores.json",
+      "scores_sha256": "fe385be271ac9dfa2b847f7730e95e3a7eb384e6d84c08e152eb8c6d6229fa0e",
+      "checkpoint": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/exports/worker-safe-v006-59984237-step2000-sidecar/converted/torch/iter_0002000/mp_rank_00/model_optim_rng.pt",
+      "checkpoint_sha256": "569aa09593b90de82e3cc448eadf166b2e380f3271a93319ea5ec971a93fddcb",
+      "samples": 850,
+      "errors": 0,
+      "requests_and_gt_match": true,
+      "family_macro": {
+        "common_detection": 0.6520125598194211,
+        "dense_detection": 0.345926134419285,
+        "document_layout": 0.5614383072155869,
+        "gui_grounding": 0.61,
+        "ocr_localization": 0.6522993727888653,
+        "pointing": 0.6848657924297044,
+        "referring": 0.860126800607592
+      }
+    },
+    {
+      "step": 2250,
+      "score_path": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/auto/worker-safe-v006-59984237-v5/step_0002250/scores/scores.json",
+      "scores_sha256": "6a5cc4d2f8b818e78550bdd60d8a1454d6a2f300d63bc4e7823f0b9334bb1c88",
+      "checkpoint": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/exports/worker-safe-v006-59984237-step2250-sidecar/converted/torch/iter_0002250/mp_rank_00/model_optim_rng.pt",
+      "checkpoint_sha256": "be47721bb67da2d07a342e785e778a5b9ac87938fc8d48e75fbddc1bd6e300b2",
+      "samples": 850,
+      "errors": 0,
+      "requests_and_gt_match": true,
+      "family_macro": {
+        "common_detection": 0.6487025427979252,
+        "dense_detection": 0.3440507290370882,
+        "document_layout": 0.5694384182617341,
+        "gui_grounding": 0.61,
+        "ocr_localization": 0.6444503072711256,
+        "pointing": 0.7008295912623067,
+        "referring": 0.8681293176365202
+      }
+    },
+    {
+      "step": 2500,
+      "score_path": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/auto/worker-safe-v006-59984237-v5/step_0002500/scores/scores.json",
+      "scores_sha256": "010a549d0e14e748700d1f54f0bf16b6a8a1595819bf6ba0032a93ee65df191b",
+      "checkpoint": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/exports/worker-safe-v006-59984237-step2500-sidecar/converted/torch/iter_0002500/mp_rank_00/model_optim_rng.pt",
+      "checkpoint_sha256": "f6a12895a308f479ef0cfcc5f57e84d989c236f4b0a4166156092497f70ba03a",
+      "samples": 850,
+      "errors": 0,
+      "requests_and_gt_match": true,
+      "family_macro": {
+        "common_detection": 0.6573909248021843,
+        "dense_detection": 0.3338436222006148,
+        "document_layout": 0.5727859096297622,
+        "gui_grounding": 0.62,
+        "ocr_localization": 0.6465357959432254,
+        "pointing": 0.6954354706602723,
+        "referring": 0.8699378182506448
+      }
+    },
+    {
+      "step": 2750,
+      "score_path": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/auto/worker-safe-v006-59984237-v5/step_0002750/scores/scores.json",
+      "scores_sha256": "39c94289da262f5b5b5d9b543ee0873e3fb11ea2333fef62771cd545ae5e31b1",
+      "checkpoint": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/exports/worker-safe-v006-59984237-step2750-sidecar/converted/torch/iter_0002750/mp_rank_00/model_optim_rng.pt",
+      "checkpoint_sha256": "23ee6f296aae39f5bab0b2b6be2cc086aad2a00b3547efafbd1e37f50011a3d6",
+      "samples": 850,
+      "errors": 0,
+      "requests_and_gt_match": true,
+      "family_macro": {
+        "common_detection": 0.6520393686507029,
+        "dense_detection": 0.35445337624939466,
+        "document_layout": 0.5816241428283755,
+        "gui_grounding": 0.63,
+        "ocr_localization": 0.6443451726488143,
+        "pointing": 0.6974293790135625,
+        "referring": 0.8727112682325804
+      }
+    },
+    {
+      "step": 3000,
+      "score_path": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/auto/worker-safe-v006-59984237-v5/step_0003000/scores/scores.json",
+      "scores_sha256": "7dd7bb08777cf9fc66915e29f1a8c2979376030f65f05d458e18b56b6a3c2c84",
+      "checkpoint": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/exports/worker-safe-v006-59984237-step3000-sidecar/converted/torch/iter_0003000/mp_rank_00/model_optim_rng.pt",
+      "checkpoint_sha256": "049a1492ba777cfd1abf204d51eb80d5404185db89d6f681de903b77eccbe4ce",
+      "samples": 850,
+      "errors": 0,
+      "requests_and_gt_match": true,
+      "family_macro": {
+        "common_detection": 0.6509157218198169,
+        "dense_detection": 0.33932617188980896,
+        "document_layout": 0.5525017412980842,
+        "gui_grounding": 0.63,
+        "ocr_localization": 0.6402240856944352,
+        "pointing": 0.68879555617789,
+        "referring": 0.8780980991180488
+      }
+    },
+    {
+      "step": 3250,
+      "score_path": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/auto/worker-safe-v006-59984237-v5/step_0003250/scores/scores.json",
+      "scores_sha256": "b9c89f39b21329cbda3efd46db235c6ac341c888fb7d941e2406216043072bd2",
+      "checkpoint": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/exports/worker-safe-v006-59984237-step3250-sidecar/converted/torch/iter_0003250/mp_rank_00/model_optim_rng.pt",
+      "checkpoint_sha256": "ecd82870d6aaa993b1af9679003ff23040a25befc4d22ccfc9b1e9a4a53f0a17",
+      "samples": 850,
+      "errors": 0,
+      "requests_and_gt_match": true,
+      "family_macro": {
+        "common_detection": 0.646615628602484,
+        "dense_detection": 0.3467066897931522,
+        "document_layout": 0.5626026475701305,
+        "gui_grounding": 0.64,
+        "ocr_localization": 0.6405005254330325,
+        "pointing": 0.6896234081509075,
+        "referring": 0.8540232217465057
+      }
+    },
+    {
+      "step": 3500,
+      "score_path": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/auto/worker-safe-v006-59984237-v5/step_0003500/scores/scores.json",
+      "scores_sha256": "a57c6e106c9c65e19a2c4cf7b03073722ccbe5f1aeb70e19f64ea7342e716f81",
+      "checkpoint": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/exports/worker-safe-v006-59984237-step3500-sidecar/converted/torch/iter_0003500/mp_rank_00/model_optim_rng.pt",
+      "checkpoint_sha256": "c25e548dd0ddcce0a44c487ae5f5fefd91f44f0e8e8d71bef478394b0f261594",
+      "samples": 850,
+      "errors": 0,
+      "requests_and_gt_match": true,
+      "family_macro": {
+        "common_detection": 0.6573315923239671,
+        "dense_detection": 0.3483182961899626,
+        "document_layout": 0.5601701784605229,
+        "gui_grounding": 0.66,
+        "ocr_localization": 0.6399094274659043,
+        "pointing": 0.7019137549815241,
+        "referring": 0.8777318255618781
+      }
+    },
+    {
+      "step": 3750,
+      "score_path": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/auto/worker-safe-v006-59984237-v5/step_0003750/scores/scores.json",
+      "scores_sha256": "7b25e7c24449c5adb5fe291ad795df493f600ccfad8c45a8c262985e408b0ea1",
+      "checkpoint": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/exports/worker-safe-v006-59984237-step3750-sidecar/converted/torch/iter_0003750/mp_rank_00/model_optim_rng.pt",
+      "checkpoint_sha256": "7d0d6ab22a063a1dc0662935b4456347ece1c96af24126a0409b4d0d9e15aa39",
+      "samples": 850,
+      "errors": 0,
+      "requests_and_gt_match": true,
+      "family_macro": {
+        "common_detection": 0.659724876253533,
+        "dense_detection": 0.3436078000706717,
+        "document_layout": 0.5597228123063442,
+        "gui_grounding": 0.66,
+        "ocr_localization": 0.6407735758961719,
+        "pointing": 0.685907193449971,
+        "referring": 0.8775932163925734
+      }
+    },
+    {
+      "step": 4000,
+      "score_path": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/auto/worker-safe-v006-59984237-v5/step_0004000/scores/scores.json",
+      "scores_sha256": "ee4908b2c1d6201f37734cc0e1aa585b85b158434394d1de58e2c83070bd86fc",
+      "checkpoint": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/exports/worker-safe-v006-59984237-step4000-sidecar/converted/torch/iter_0004000/mp_rank_00/model_optim_rng.pt",
+      "checkpoint_sha256": "538e185698b3f94ad4da4feb75c5c0dd32686a5c8cadb13d548733838c55c818",
+      "samples": 850,
+      "errors": 0,
+      "requests_and_gt_match": true,
+      "family_macro": {
+        "common_detection": 0.6524299132853051,
+        "dense_detection": 0.3524026049703213,
+        "document_layout": 0.5692476098041068,
+        "gui_grounding": 0.65,
+        "ocr_localization": 0.6440374817600786,
+        "pointing": 0.7034131224388397,
+        "referring": 0.8660158906637413
+      }
+    },
+    {
+      "step": 4250,
+      "score_path": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/auto/worker-safe-v006-59984237-v5/step_0004250/scores/scores.json",
+      "scores_sha256": "7ecbd75f357521918c973df70b83bea0aff9cb5d12a644deb077ed0a1fc38488",
+      "checkpoint": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/exports/worker-safe-v006-59984237-step4250-sidecar/converted/torch/iter_0004250/mp_rank_00/model_optim_rng.pt",
+      "checkpoint_sha256": "8973e2d473f34763d39446fd345d71a3786cb8c2c5d4c86abb27c46d2906c3a0",
+      "samples": 850,
+      "errors": 0,
+      "requests_and_gt_match": true,
+      "family_macro": {
+        "common_detection": 0.6555956212747236,
+        "dense_detection": 0.33955287537090795,
+        "document_layout": 0.5714112240674394,
+        "gui_grounding": 0.64,
+        "ocr_localization": 0.6469528250516303,
+        "pointing": 0.7043060131435431,
+        "referring": 0.8651324367495162
+      }
+    },
+    {
+      "step": 4500,
+      "score_path": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/auto/worker-safe-v006-59984237-v5/step_0004500/scores/scores.json",
+      "scores_sha256": "d6add6ad37cfa74ea21414fb3c009c2759f3f44838434cc20a1f8c9504f7d9c7",
+      "checkpoint": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/exports/worker-safe-v006-59984237-step4500-sidecar/converted/torch/iter_0004500/mp_rank_00/model_optim_rng.pt",
+      "checkpoint_sha256": "8db39ec52f49ed67cde75e34e781fa2335c85ff6d5f9d9fe1038c3b861f2ba8d",
+      "samples": 850,
+      "errors": 0,
+      "requests_and_gt_match": true,
+      "family_macro": {
+        "common_detection": 0.6588675488712888,
+        "dense_detection": 0.3381469960993014,
+        "document_layout": 0.5672656526991712,
+        "gui_grounding": 0.64,
+        "ocr_localization": 0.6366546968168384,
+        "pointing": 0.6932094988686183,
+        "referring": 0.8742029590639051
+      }
+    },
+    {
+      "step": 4750,
+      "score_path": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/auto/worker-safe-v006-59984237-v5/step_0004750/scores/scores.json",
+      "scores_sha256": "6caae5bc130c51e2e2672004af1b455802ee047411047d3e86a8f8a75cf64bda",
+      "checkpoint": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/exports/worker-safe-v006-59984237-step4750-sidecar/converted/torch/iter_0004750/mp_rank_00/model_optim_rng.pt",
+      "checkpoint_sha256": "e97805e459f85e10d662ef6ec22ff8c43dc0dd081607726d13d179f174ca4caf",
+      "samples": 850,
+      "errors": 0,
+      "requests_and_gt_match": true,
+      "family_macro": {
+        "common_detection": 0.6531608884715602,
+        "dense_detection": 0.33457556761661095,
+        "document_layout": 0.5648248000669911,
+        "gui_grounding": 0.63,
+        "ocr_localization": 0.6459856191654958,
+        "pointing": 0.6970357230061888,
+        "referring": 0.8736966213571882
+      }
+    },
+    {
+      "step": 5000,
+      "score_path": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/auto/worker-safe-v006-59984237-v5/step_0005000/scores/scores.json",
+      "scores_sha256": "676f2a2a50d7ac8cd6f052471acf7a34e4ecb649e57b403910614f537b322ff2",
+      "checkpoint": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/exports/worker-safe-v006-59984237-step5000-sidecar/converted/torch/iter_0005000/mp_rank_00/model_optim_rng.pt",
+      "checkpoint_sha256": "e33143e778df0e619120c968f0c795941ba102950a475f52599c1a7b02752549",
+      "samples": 850,
+      "errors": 0,
+      "requests_and_gt_match": true,
+      "family_macro": {
+        "common_detection": 0.6473856009643331,
+        "dense_detection": 0.3399568268445312,
+        "document_layout": 0.5768154136645978,
+        "gui_grounding": 0.65,
+        "ocr_localization": 0.6461650397624255,
+        "pointing": 0.6895985590877246,
+        "referring": 0.8554692655449538
+      }
+    },
+    {
+      "step": 5250,
+      "score_path": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/auto/worker-safe-v006-59984237-v5/step_0005250/scores/scores.json",
+      "scores_sha256": "a2dee1f759fd0d6ac8af42a1fe5c3ac686bd9c3639f9f7ebdf188e57b5af8803",
+      "checkpoint": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/exports/worker-safe-v006-59984237-step5250-sidecar/converted/torch/iter_0005250/mp_rank_00/model_optim_rng.pt",
+      "checkpoint_sha256": "b34a89deb6fac64f511feab9b315c399fa01c797d04ade230e14b0a2742d05a9",
+      "samples": 850,
+      "errors": 0,
+      "requests_and_gt_match": true,
+      "family_macro": {
+        "common_detection": 0.652059453398715,
+        "dense_detection": 0.33758118001947435,
+        "document_layout": 0.5630208670950643,
+        "gui_grounding": 0.63,
+        "ocr_localization": 0.6458420881802909,
+        "pointing": 0.6864583454117418,
+        "referring": 0.8587389752394902
+      }
+    },
+    {
+      "step": 5500,
+      "score_path": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/auto/worker-safe-v006-59984237-v5/step_0005500/scores/scores.json",
+      "scores_sha256": "eeebd60c7ca75a2ed3fb284c21dcc63ef0c5dfb78b9050c00d8751f1c5ccfdad",
+      "checkpoint": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/exports/worker-safe-v006-59984237-step5500-sidecar/converted/torch/iter_0005500/mp_rank_00/model_optim_rng.pt",
+      "checkpoint_sha256": "3ff8a3cb27c8046633a2ae41a9d34684e28d05624e205bad8c62d60d5f8a8a7c",
+      "samples": 850,
+      "errors": 0,
+      "requests_and_gt_match": true,
+      "family_macro": {
+        "common_detection": 0.6557276573832349,
+        "dense_detection": 0.341782430978405,
+        "document_layout": 0.5577054000876833,
+        "gui_grounding": 0.64,
+        "ocr_localization": 0.6406491400184743,
+        "pointing": 0.6891511930240578,
+        "referring": 0.8667717044270566
+      }
+    },
+    {
+      "step": 5750,
+      "score_path": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/auto/worker-safe-v006-59984237-v5/step_0005750/scores/scores.json",
+      "scores_sha256": "2ffc98f473da73ed2e0374fa0ae403aaf7f66bb4d5e47dfd7b6016fb7703ffe4",
+      "checkpoint": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/exports/worker-safe-v006-59984237-step5750-sidecar/converted/torch/iter_0005750/mp_rank_00/model_optim_rng.pt",
+      "checkpoint_sha256": "ad0c450f3cf29585c8b84d2159b7abd741fe83dd8c1127e7e2ad25cb6bbdeca3",
+      "samples": 850,
+      "errors": 0,
+      "requests_and_gt_match": true,
+      "family_macro": {
+        "common_detection": 0.6559555261820157,
+        "dense_detection": 0.3271096605764584,
+        "document_layout": 0.5622842612134038,
+        "gui_grounding": 0.62,
+        "ocr_localization": 0.637289672270656,
+        "pointing": 0.6971026007418331,
+        "referring": 0.8663799724527226
+      }
+    },
+    {
+      "step": 6000,
+      "score_path": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/auto/worker-safe-v006-59984237-v5/step_0006000/scores/scores.json",
+      "scores_sha256": "87e8a714372190fcc832f38afcce1d302402eb5b515727522e49f7bcc76dc389",
+      "checkpoint": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/exports/worker-safe-v006-59984237-step6000-sidecar/converted/torch/iter_0006000/mp_rank_00/model_optim_rng.pt",
+      "checkpoint_sha256": "9d8b347b12e275d7a3bcc1d82a4c3933b9bbd0ce7f43710a630fbfc864f4703c",
+      "samples": 850,
+      "errors": 0,
+      "requests_and_gt_match": true,
+      "family_macro": {
+        "common_detection": 0.6620781313167572,
+        "dense_detection": 0.33104624545004224,
+        "document_layout": 0.5638345774265082,
+        "gui_grounding": 0.64,
+        "ocr_localization": 0.6443445966260507,
+        "pointing": 0.6921271754872977,
+        "referring": 0.8557299884440986
+      }
+    },
+    {
+      "step": 6250,
+      "score_path": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/auto/worker-safe-v006-59984237-v5/step_0006250/scores/scores.json",
+      "scores_sha256": "e81925c8a1a9ff9ff63565c4792a3874f0f80078fbda826ed78b9f2951d3241a",
+      "checkpoint": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/exports/worker-safe-v006-59984237-step6250-sidecar/converted/torch/iter_0006250/mp_rank_00/model_optim_rng.pt",
+      "checkpoint_sha256": "efefaee2bf9a8200cec0c229a990c3564570233cf2a4424ae3f6a14dbd062464",
+      "samples": 850,
+      "errors": 0,
+      "requests_and_gt_match": true,
+      "family_macro": {
+        "common_detection": 0.6549106106634469,
+        "dense_detection": 0.313074230404117,
+        "document_layout": 0.5560106504352439,
+        "gui_grounding": 0.64,
+        "ocr_localization": 0.6431849783904213,
+        "pointing": 0.6626798356015794,
+        "referring": 0.8479813507788978
+      }
+    },
+    {
+      "step": 6500,
+      "score_path": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/auto/worker-safe-v006-59984237-v5/step_0006500/scores/scores.json",
+      "scores_sha256": "f5f65feab5144fe1326818523e863463b65cfd9c8af6fea18ce6bb2a4e158d4c",
+      "checkpoint": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/exports/worker-safe-v006-59984237-step6500-sidecar/converted/torch/iter_0006500/mp_rank_00/model_optim_rng.pt",
+      "checkpoint_sha256": "88f54d72fae8f51a1fa84db1a40791e979e3cab087ad09fde76a6608447f2845",
+      "samples": 850,
+      "errors": 0,
+      "requests_and_gt_match": true,
+      "family_macro": {
+        "common_detection": 0.661070663289594,
+        "dense_detection": 0.329461440778185,
+        "document_layout": 0.5653611210605949,
+        "gui_grounding": 0.67,
+        "ocr_localization": 0.6418367997059891,
+        "pointing": 0.6900142732707061,
+        "referring": 0.8705002714914358
+      }
+    },
+    {
+      "step": 6750,
+      "score_path": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/auto/worker-safe-v006-59984237-v5/step_0006750/scores/scores.json",
+      "scores_sha256": "3cba2ebef5289f8bc0e93513ad94a6f29b632aeb0672ebf5a6557b37835f9a21",
+      "checkpoint": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/exports/worker-safe-v006-59984237-step6750-sidecar/converted/torch/iter_0006750/mp_rank_00/model_optim_rng.pt",
+      "checkpoint_sha256": "e2187807e6f83c13493a1eb89982fa21bbb2b18fa1af894980b9a5e00340e5f2",
+      "samples": 850,
+      "errors": 0,
+      "requests_and_gt_match": true,
+      "family_macro": {
+        "common_detection": 0.6613769564744967,
+        "dense_detection": 0.3143465673076944,
+        "document_layout": 0.559782991409433,
+        "gui_grounding": 0.66,
+        "ocr_localization": 0.6404142071085231,
+        "pointing": 0.6778693043660177,
+        "referring": 0.839121081394592
+      }
+    },
+    {
+      "step": 7000,
+      "score_path": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/auto/worker-safe-v006-59984237-v5/step_0007000/scores/scores.json",
+      "scores_sha256": "08ce54de6fb85d26aaa36f210350f1b8e4d73fd55b01408addc29dc82b96a5b6",
+      "checkpoint": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/exports/worker-safe-v006-59984237-step7000-sidecar/converted/torch/iter_0007000/mp_rank_00/model_optim_rng.pt",
+      "checkpoint_sha256": "c48ea18bb1ba34dd43a481f08ea84193144eb1bd8a5ba0685dddb65bb4fd4662",
+      "samples": 850,
+      "errors": 0,
+      "requests_and_gt_match": true,
+      "family_macro": {
+        "common_detection": 0.6485381958129133,
+        "dense_detection": 0.3124227392661296,
+        "document_layout": 0.5640147558759462,
+        "gui_grounding": 0.67,
+        "ocr_localization": 0.6391809071658937,
+        "pointing": 0.7048693456225108,
+        "referring": 0.8594559362039237
+      }
+    },
+    {
+      "step": 7145,
+      "score_path": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/auto/worker-safe-v006-59984237-v5/step_0007145/scores/scores.json",
+      "scores_sha256": "4e4c9f7d89ab4b538a2c0319f138bdd2681eb21ef004dd82a8ba3f05a6425ae7",
+      "checkpoint": "/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/exports/worker-safe-v006-59984237-step7145-sidecar/converted/torch/iter_0007145/mp_rank_00/model_optim_rng.pt",
+      "checkpoint_sha256": "5b63c8197ef2b3812b814d7ceed50455cffbfc4f05287db1d6e14b2e2c280eab",
+      "samples": 850,
+      "errors": 0,
+      "requests_and_gt_match": true,
+      "family_macro": {
+        "common_detection": 0.6595357127302188,
+        "dense_detection": 0.32536563687249387,
+        "document_layout": 0.5726613897795196,
+        "gui_grounding": 0.66,
+        "ocr_localization": 0.6347732752399906,
+        "pointing": 0.6858593743126474,
+        "referring": 0.8729481481481481
+      }
+    }
+  ]
+}
