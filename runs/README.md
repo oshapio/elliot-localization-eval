@@ -33,5 +33,5 @@ combining comparisons; no duplicate full inference has been submitted.
 | [0014](0014-original25k-native-pilot-smoke7.md) | original25k native full-FT pilot | smoke7 | Completed 66127525: 7/7 scored, zero errors; 4/7 nonempty; zero scores (compatibility only) |
 | [0015](0015-original25k-native-baseline850.md) | original25k-native-baseline850 | routine850 matched native-number protocol | Completed 66128074: 850/850, 22 groups, 0 errors; native protocol |
 | [0016](0016-native80-findit20-step5000-routine850.md) | native80-findit20-step5000-routine850 | routine850 matched native-number protocol | 66138081 pending export66138041; training66137968 RUNNING32GPUs; old chain cancelled unstarted |
-| [0017](0017-native80-findit20-step1000-routine850.md) | native step1000 | matched early routine850 | Checkpoint1000 verified; export/inference prepared, not submitted |
+| [0017](0017-native80-findit20-step1000-routine850.md) | native step1000 | matched early routine850 | Export66143582 submitted after checkpoint1000 verification; inference pending |
 | [0018](0018-native-fullmixture-step100-routine850.md) | full-mixture pilot step100 | matched supplemental routine850 | Completed66136447:850/850,22groups,0errors; supplemental100steps;45token caps |
