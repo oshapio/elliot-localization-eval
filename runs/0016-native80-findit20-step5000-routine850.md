@@ -1,6 +1,6 @@
 # 0016 — native80-findit20-step5000-routine850
 
-Status: RETRY PREPARED after completed BUILD_VERIFIED (CPU66130178, 0:0). Fresh training 66130377 → verified export 66130427 → evaluation pending. Earlier evaluation jobs were cancelled before inference.
+Status: SUBMITTED, job **66130453**, after completed BUILD_VERIFIED (CPU66130178, 0:0). Fresh training 66130377 → verified export 66130427 → evaluation 66130453. Earlier evaluation jobs were cancelled before inference.
 
 - Model: `/leonardo_scratch/large/userexternal/auselis0/jupiter-based-vlm-training-runs/native80-findit20-0006-v002/hf_export-step5000`. New original25k-initialized, all-module Muon localization campaign after 5000 updates; export validation required.
 - Tokenizer: original25k unextended 248077 vocabulary; processor assets from the same base.
