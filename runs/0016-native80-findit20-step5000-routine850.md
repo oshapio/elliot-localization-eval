@@ -1,6 +1,6 @@
 # 0016 — native80-findit20-step5000-routine850
 
-Status: SUBMITTED, job **66128203**, dependent on verified export; executed evaluator checkout `2af8d0d`. Chain has training job 66128191 and verified-export job 66128200 dependencies. Matched native-number routine850 comparison; no accuracy claim yet.
+Status: CANCELLED dependency before execution, job **66128203**. Upstream image-TAR verification stopped preparation; training and export never ran. Evaluator checkout remains `2af8d0d`. Chain has training job 66128191 and verified-export job 66128200 dependencies. Matched native-number routine850 comparison; no accuracy claim yet.
 
 - Model: `/leonardo_scratch/large/userexternal/auselis0/jupiter-based-vlm-training-runs/native80-findit20-0006-v002/hf_export-step5000`. New original25k-initialized, all-module Muon localization campaign after 5000 updates; export validation required.
 - Tokenizer: original25k unextended 248077 vocabulary; processor assets from the same base.
@@ -29,6 +29,6 @@ sbatch --parsable --dependency=afterok:66128200 --job-name=elliot-native0016 --t
  orchestration/vllm_benchmark.sbatch
 ```
 
-Job 66128203 is pending its export dependency; actual coverage, runtime and scores pending. Check jobs and existing output before submission.
+Job 66128203 was cancelled by its failed dependency; zero inference was executed. Replacement submission waits for media repair job 66129600. Coverage, runtime and scores remain pending. Check jobs and existing output before submission.
 
 Execution chain: CPU preparation 66127740 → all-module 32-GPU training 66128191 → DCP/HF validation 66128200 → this evaluation. Export uses private training revision `763a9791f096575790efc30de6be5fb278d041de`. A failed dependency prevents downstream GPU execution.
