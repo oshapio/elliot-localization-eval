@@ -1,6 +1,6 @@
 # 0017 — Native localization step1000: matched early routine850
 
-Status: PLANNED. Checkpoint/export absent; no job submitted and no results. This is an early quality check alongside the continuing 5000-update target, not a replacement for run0016.
+Status: CHECKPOINT_VERIFIED. Step1000 is saved; export/inference not submitted and no results yet. This is an early quality check alongside the continuing 5000-update target, not a replacement for run0016.
 
 - Training: original generalist25k initialization, all LLM/ViT/projector modules trainable, Muon, production job66137968, training revision `a23224d`.
 - DCP source: `/leonardo_scratch/large/userexternal/auselis0/jupiter-based-vlm-training-runs/native80-findit20-0006-v002/checkpoints/checkpoint-step-1000`. Before export, require `.metadata` and a later logged training update confirming checkpoint completion; the original checkpoint stays unchanged.
@@ -51,3 +51,5 @@ sbatch --parsable --job-name=elliot-native0017 --time=02:00:00 \
 Exact export/inference job IDs, actual coverage, runtime and scores remain pending. Inspect jobs/output before submission; do not duplicate this evaluation.
 
 Production queue replacement: old66130377 cancelled with zero runtime before any checkpoint/log; identical higher-priority job66137968 now owns the same fresh output path. No step1000 export/evaluation has been submitted.
+
+Checkpoint verification: training resumed through step1007; nonempty DCP metadata SHA256 `308bd1fc422553873a6b448dd12a0b6c57ee3d1a57d7e415c504780ac3c4cbda`, all32nonempty loader-state files for ranks0–31, no logged checkpoint/loader-save exception. Native log reports10.4seconds checkpoint save, excluded from step timing. Proof: `/leonardo_scratch/large/userexternal/auselis0/jupiter-based-vlm-training-runs/native80-findit20-0006-v002/CHECKPOINT1000_VERIFIED.json`. The original checkpoint is preserved and training continues toward5000.
