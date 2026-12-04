@@ -1,6 +1,6 @@
 # 0016 — native80-findit20-step5000-routine850
 
-Status: WAITING_DATASET_BUILD. Replacement 66129829 was cancelled by a CPU builder count assertion before inference; prior 66128203 was also cancelled before execution. Media is verified; corrected CPU build retry 66130178 is running.
+Status: RETRY PREPARED after completed BUILD_VERIFIED (CPU66130178, 0:0). Fresh training 66130377 → verified export 66130427 → evaluation pending. Earlier evaluation jobs were cancelled before inference.
 
 - Model: `/leonardo_scratch/large/userexternal/auselis0/jupiter-based-vlm-training-runs/native80-findit20-0006-v002/hf_export-step5000`. New original25k-initialized, all-module Muon localization campaign after 5000 updates; export validation required.
 - Tokenizer: original25k unextended 248077 vocabulary; processor assets from the same base.
@@ -24,7 +24,7 @@ export PROMPT_FAMILY=elliot-loc BATCH_SIZE=64 MAX_NEW_TOKENS=4096
 export EXPECTED_MANIFEST_SHA256=76d50a246b1e463af3ed258aa723d2ed5a249bafb10b3d402bf52b33df519bc1
 unset PYTHONPATH
 mkdir -p "$OUTPUT_DIR/logs"
-sbatch --parsable --dependency=afterok:66129826 --job-name=elliot-native0016 --time=02:00:00 \
+sbatch --parsable --dependency=afterok:66130427 --job-name=elliot-native0016 --time=02:00:00 \
  --output="$OUTPUT_DIR/logs/%x-%j.out" --error="$OUTPUT_DIR/logs/%x-%j.err" \
  orchestration/vllm_benchmark.sbatch
 ```
@@ -36,3 +36,5 @@ Execution chain: CPU preparation 66127740 → all-module 32-GPU training 6612819
 Retry: media proof passed for all 1,775,937 regular records / 5,406 TARs and 5,000 selected GQA member/header/dimension checks. CPU wrapping/indexing job 66129600 → fresh training 66129825 → verified export 66129826. Reuses all 104 prepared views and original images through a read-only media overlay. Baseline 66128074 is already complete and will not be rerun. Evaluator runtime/config are unchanged.
 
 Retry 2: preparation/media proof passed, but the campaign builder reused its family count when checking the final 100k FindIt dataset. That variable is corrected and regression-tested; jobs 66129825/66129826/66129829/66129835 cancelled before GPU execution. Next GPU submission waits for complete BUILD_VERIFIED.json from CPU66130178.
+
+Completed dataset build: CPU66130178, 0:0, 1,875,937 examples over eight indexed datasets, manifest SHA256 `a5193205d0d2f91b544f2c8033a1160222fbf85f3b96361a80c0c841c6eb4f84`. New training66130377 and export66130427 now follow this completed gate. No source views were dropped.
