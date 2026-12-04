@@ -1,6 +1,6 @@
 # 0016 — native80-findit20-step5000-routine850
 
-Status: RETRY SUBMITTED, job **66129829**, after verified media repair. Training job 66129825 → export 66129826 → evaluation 66129829. Previous eval 66128203 was cancelled by failed preparation before any inference.
+Status: WAITING_DATASET_BUILD. Replacement 66129829 was cancelled by a CPU builder count assertion before inference; prior 66128203 was also cancelled before execution. Media is verified; corrected CPU build retry 66130178 is running.
 
 - Model: `/leonardo_scratch/large/userexternal/auselis0/jupiter-based-vlm-training-runs/native80-findit20-0006-v002/hf_export-step5000`. New original25k-initialized, all-module Muon localization campaign after 5000 updates; export validation required.
 - Tokenizer: original25k unextended 248077 vocabulary; processor assets from the same base.
@@ -34,3 +34,5 @@ Job 66128203 was cancelled by its failed dependency; zero inference was executed
 Execution chain: CPU preparation 66127740 → all-module 32-GPU training 66128191 → DCP/HF validation 66128200 → this evaluation. Export uses private training revision `763a9791f096575790efc30de6be5fb278d041de`. A failed dependency prevents downstream GPU execution.
 
 Retry: media proof passed for all 1,775,937 regular records / 5,406 TARs and 5,000 selected GQA member/header/dimension checks. CPU wrapping/indexing job 66129600 → fresh training 66129825 → verified export 66129826. Reuses all 104 prepared views and original images through a read-only media overlay. Baseline 66128074 is already complete and will not be rerun. Evaluator runtime/config are unchanged.
+
+Retry 2: preparation/media proof passed, but the campaign builder reused its family count when checking the final 100k FindIt dataset. That variable is corrected and regression-tested; jobs 66129825/66129826/66129829/66129835 cancelled before GPU execution. Next GPU submission waits for complete BUILD_VERIFIED.json from CPU66130178.
