@@ -69,3 +69,21 @@ CPU rescore completed0:0 through evaluator checkout0e98658, same scorer code as0
 Model preflight independently passed: all850 actual image_file paths exist, all7 saved old-smoke decoded predictions reproduced,1001 atomic token IDs248077–249077 verified,761 indexed tensors and three model-shard hashes recorded in OUTPUT_DIR/PREFLIGHT.json. No fresh GPU inference is needed or submitted.
 
 SSH certificate expired2026-12-04T12:25:24Z after the CPU rescore. Running Slurm jobs are independent; remote observation and new evaluation submissions require renewal. The attempted intermediate-evaluation submission failed at SSH authentication before any remote command ran; no evaluation job ID was returned.
+
+## Historical checkpoint progression
+
+Archived family primary metrics ×100; each family has its own metric. The full29-point curve is in the linked JSON. These are local steps in the last worker-safe stage, after earlier localization training; step0 was not recovered here.
+
+| Old local step | Detection | Dense | Layout | GUI | OCR | Pointing | Referring |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 250 | 65.56 | 31.32 | 56.69 | 63.00 | 63.63 | 69.28 | 86.44 |
+| 1000 | 64.79 | 31.56 | 56.08 | 64.00 | 63.95 | 69.39 | 88.76 |
+| 2000 | 65.20 | 34.59 | 56.14 | 61.00 | 65.23 | 68.49 | 86.01 |
+| 3000 | 65.09 | 33.93 | 55.25 | 63.00 | 64.02 | 68.88 | 87.81 |
+| 4000 | 65.24 | 35.24 | 56.92 | 65.00 | 64.40 | 70.34 | 86.60 |
+| 5000 | 64.74 | 34.00 | 57.68 | 65.00 | 64.62 | 68.96 | 85.55 |
+| 6000 | 66.21 | 33.10 | 56.38 | 64.00 | 64.43 | 69.21 | 85.57 |
+| 7000 | 64.85 | 31.24 | 56.40 | 67.00 | 63.92 | 70.49 | 85.95 |
+| 7145 | 65.95 | 32.54 | 57.27 | 66.00 | 63.48 | 68.59 | 87.29 |
+
+This final historical stage starts strong by step250 and has small, non-monotonic changes afterward. Do not describe it as a fresh-base learning curve. The new original25k campaign begins from a generalist model with a different output contract, trains all modules, and consumes32 packed rows/update versus260 in the old stage. At5000 new updates it consumes160000 rows; old7145 consumed1857700 rows in this stage alone. No claim that these row counts equal identical token budgets or source-example counts.
