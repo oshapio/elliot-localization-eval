@@ -1,6 +1,6 @@
 # 0016 — native80-findit20-step5000-routine850
 
-Status: CANCELLED dependency before execution, job **66128203**. Upstream image-TAR verification stopped preparation; training and export never ran. Evaluator checkout remains `2af8d0d`. Chain has training job 66128191 and verified-export job 66128200 dependencies. Matched native-number routine850 comparison; no accuracy claim yet.
+Status: RETRY PREPARED after verified media repair. Training job 66129825 → export 66129826 → replacement evaluation pending. Previous eval 66128203 was cancelled by failed preparation before any inference.
 
 - Model: `/leonardo_scratch/large/userexternal/auselis0/jupiter-based-vlm-training-runs/native80-findit20-0006-v002/hf_export-step5000`. New original25k-initialized, all-module Muon localization campaign after 5000 updates; export validation required.
 - Tokenizer: original25k unextended 248077 vocabulary; processor assets from the same base.
@@ -24,7 +24,7 @@ export PROMPT_FAMILY=elliot-loc BATCH_SIZE=64 MAX_NEW_TOKENS=4096
 export EXPECTED_MANIFEST_SHA256=76d50a246b1e463af3ed258aa723d2ed5a249bafb10b3d402bf52b33df519bc1
 unset PYTHONPATH
 mkdir -p "$OUTPUT_DIR/logs"
-sbatch --parsable --dependency=afterok:66128200 --job-name=elliot-native0016 --time=02:00:00 \
+sbatch --parsable --dependency=afterok:66129826 --job-name=elliot-native0016 --time=02:00:00 \
  --output="$OUTPUT_DIR/logs/%x-%j.out" --error="$OUTPUT_DIR/logs/%x-%j.err" \
  orchestration/vllm_benchmark.sbatch
 ```
@@ -32,3 +32,5 @@ sbatch --parsable --dependency=afterok:66128200 --job-name=elliot-native0016 --t
 Job 66128203 was cancelled by its failed dependency; zero inference was executed. Replacement submission waits for media repair job 66129600. Coverage, runtime and scores remain pending. Check jobs and existing output before submission.
 
 Execution chain: CPU preparation 66127740 → all-module 32-GPU training 66128191 → DCP/HF validation 66128200 → this evaluation. Export uses private training revision `763a9791f096575790efc30de6be5fb278d041de`. A failed dependency prevents downstream GPU execution.
+
+Retry: media proof passed for all 1,775,937 regular records / 5,406 TARs and 5,000 selected GQA member/header/dimension checks. CPU wrapping/indexing job 66129600 → fresh training 66129825 → verified export 66129826. Reuses all 104 prepared views and original images through a read-only media overlay. Baseline 66128074 is already complete and will not be rerun. Evaluator runtime/config are unchanged.
