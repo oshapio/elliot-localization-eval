@@ -1,6 +1,6 @@
 # 0020 — Native campaign step2000 learning-curve evaluation
 
-Status: PREPARED; export and evaluation not submitted. Same main training66137968 as run0017; no new training.
+Status: export SUBMITTED **66173863** at2026-12-04T12:20Z; evaluation not submitted. Same main training66137968 as run0017; no new training.
 
 - Checkpoint: `/leonardo_scratch/large/userexternal/auselis0/jupiter-based-vlm-training-runs/native80-findit20-0006-v002/checkpoints/checkpoint-step-2000`. Require its CHECKPOINT2000_VERIFIED.json, all32 loader states and DCP shards, completed save and resumed updates before export.
 - Export: unchanged private trainer revision763a9791f096575790efc30de6be5fb278d041de. Require DCP_EXPORT_VERIFIED.json PASS (tensor shapes/finiteness and base tokenizer/processor identity) before evaluation.
@@ -36,3 +36,5 @@ sbatch --parsable --job-name=elliot-native0020 --time=02:00:00 --output="$OUTPUT
 ```
 
 Output: OUTPUT_DIR/predictions.jsonl, scores/scores.json and logs/. Actual coverage, caps, errors and scores pending. Keep empty/capped/error rows; do not modify prompts after seeing scores. Compare identical ordered850 IDs with0015/0017/0016 and0019, with old-model protocol differences explicit.
+
+Submission: export66173863, unchanged763a979 exporter; checkpoint proof PASS re-read before submission and no matching export job/output existed. Evaluator checkout0e98658 committed/pushed in draft PR13. Durable export receipt: main run root/EXPORT2000_SUBMITTED.json.
