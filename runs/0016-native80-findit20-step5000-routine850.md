@@ -13,7 +13,7 @@ Status: PLANNED. Matched native-number routine850 comparison; no accuracy claim 
 - This comparison measures a new native-number protocol and bounded 104-view/FindIt recipe, not an exact replay of historical atomic-coordinate checkpoints.
 
 ```bash
-cd /leonardo_work/EUHPC_E07_125/nas/elliot-localization-eval
+cd /leonardo_work/EUHPC_E07_125/nas/elliot-localization-eval-native-comparison
 export EVAL_REPO="$PWD"
 export EVAL_PYTHON=/leonardo_work/EUHPC_E07_125/nas/envs/elliot-vllm-eval/bin/python
 export EVAL_DATA=/leonardo_scratch/large/userexternal/auselis0/elliot-locate-eval/EvalData
