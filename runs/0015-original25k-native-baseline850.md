@@ -1,0 +1,32 @@
+# 0015 — original25k-native-baseline850
+
+Status: PLANNED. Matched native-number routine850 comparison; no accuracy claim yet.
+
+- Model: `/leonardo_scratch/large/userexternal/auselis0/elliot-sft-recovery/models/sft25k/acde5302988caa102c2ec489c84c9712b341dc86`. Original generalist25k, before any localization updates.
+- Tokenizer: original25k unextended 248077 vocabulary; processor assets from the same base.
+- Config: [0015-original25k-native-baseline850.json](inputs/0015-original25k-native-baseline850.json).
+- Manifest: `manifests/benchmark_850_v4.jsonl`, 850 queries, SHA256 `76d50a246b1e463af3ed258aa723d2ed5a249bafb10b3d402bf52b33df519bc1`.
+- Prompt/decoder: explicit `native_xyxy_grouped_all_instances_v1`; ordinary integer 0–1000 xyxy boxes / xy points, all instances grouped by label; converted to original image pixels. Historical FindIt-native outputs are not passed through this decoder.
+- Generation: greedy, 4096 new tokens, repetition penalty 1.05, TP1, 4MP image cap, 16K context; four GPU replicas.
+- Evaluator protocol code: `830b40bb3b6755e087dbd6fd18ddeb34191eb148`; actual launcher checkout revision captured with submission. Same code and query manifest for both models.
+- Output: `/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/0015-original25k-native-baseline850`; predictions, validation and scores use existing evaluator orchestration.
+- This comparison measures a new native-number protocol and bounded 104-view/FindIt recipe, not an exact replay of historical atomic-coordinate checkpoints.
+
+```bash
+cd /leonardo_work/EUHPC_E07_125/nas/elliot-localization-eval
+export EVAL_REPO="$PWD"
+export EVAL_PYTHON=/leonardo_work/EUHPC_E07_125/nas/envs/elliot-vllm-eval/bin/python
+export EVAL_DATA=/leonardo_scratch/large/userexternal/auselis0/elliot-locate-eval/EvalData
+export CONFIG="$PWD/runs/inputs/0015-original25k-native-baseline850.json"
+export MANIFEST="$PWD/manifests/benchmark_850_v4.jsonl"
+export OUTPUT_DIR=/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/0015-original25k-native-baseline850
+export PROMPT_FAMILY=elliot-loc BATCH_SIZE=64 MAX_NEW_TOKENS=4096
+export EXPECTED_MANIFEST_SHA256=76d50a246b1e463af3ed258aa723d2ed5a249bafb10b3d402bf52b33df519bc1
+unset PYTHONPATH
+mkdir -p "$OUTPUT_DIR/logs"
+sbatch --parsable --job-name=elliot-native0015 --time=02:00:00 \
+ --output="$OUTPUT_DIR/logs/%x-%j.out" --error="$OUTPUT_DIR/logs/%x-%j.err" \
+ orchestration/vllm_benchmark.sbatch
+```
+
+Job ID, actual coverage, runtime and scores pending. Check jobs and existing output before submission.
