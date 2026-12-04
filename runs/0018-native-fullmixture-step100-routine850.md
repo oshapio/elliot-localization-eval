@@ -1,6 +1,6 @@
 # 0018 — Full-mixture pilot step100: matched routine850
 
-Status: PREPARED, not submitted. Supplemental quality check of completed full-mixture pilot66132923 (100 updates, COMPLETED0:0), while the independent fresh5000update production66130377 waits for priority. This does not replace run0016 or the5000update goal. No quality result is claimed yet.
+Status: EXPORT_SUBMITTED, job66136277; inference not submitted. Supplemental quality check of completed full-mixture pilot66132923 (100 updates, COMPLETED0:0), while the independent fresh5000update production66130377 waits for priority. This does not replace run0016 or the5000update goal. No quality result is claimed yet.
 
 - Training: original generalist25k initialization, all LLM/ViT/projector modules trainable, Muon, pilot job66132923, training revision `a23224d`.
 - DCP source: `/leonardo_scratch/large/userexternal/auselis0/jupiter-based-vlm-training-runs/native-fullmixture-pilot-0007-v001/checkpoints/checkpoint-step-100`. Pilot completion, checkpoint metadata and32loader states are verified. Preserve the checkpoint unchanged.
@@ -49,3 +49,5 @@ sbatch --parsable --job-name=elliot-native0018 --time=02:00:00 \
 ```
 
 Exact export/inference job IDs, actual coverage, runtime and scores remain pending. Inspect jobs/output before submission; do not duplicate this evaluation.
+
+Export submission: **66136277**, existing native exporter763a979, one GPU. Evaluator checkout deployed at `5ba66e30e1b217a90aa37513891ca87bcfa83d10`; actual inference revision will be captured at launch. Export proof, inference coverage and scores are pending.
