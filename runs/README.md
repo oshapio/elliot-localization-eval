@@ -37,3 +37,6 @@ combining comparisons; no duplicate full inference has been submitted.
 | [0018](0018-native-fullmixture-step100-routine850.md) | full-mixture pilot step100 | matched supplemental routine850 | Completed66136447:850/850,22groups,0errors; supplemental100steps;45token caps |
 
 | [0019](0019-prior-elliot7145-routine850.md) | prior pre-RL Elliot local7145 | exact routine850 requests; model-specific coordinate protocol | Prepared; fresh baseline because111old-full requests differ |
+| [0020](0020-native80-findit20-step2000-routine850.md) | native step2000 | matched routine850 learning curve | Prepared; not submitted |
+| [0021](0021-native80-findit20-step3000-routine850.md) | native step3000 | matched routine850 learning curve | Prepared; not submitted |
+| [0022](0022-native80-findit20-step4000-routine850.md) | native step4000 | matched routine850 learning curve | Prepared; not submitted |
