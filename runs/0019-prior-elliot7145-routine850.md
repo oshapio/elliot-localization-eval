@@ -1,0 +1,45 @@
+# 0019 — Prior pre-RL Elliot local7145 on the same routine850 requests
+
+Status: PREPARED; no job or scores yet. A fresh evaluation, not another training run.
+
+- Model: historical worker-safe run093 local7145, HF export60043667 at `/leonardo_scratch/large/userexternal/auselis0/elliot-localization/cache/eval-hf-exports/60043667`. Its own tokenizer, processor and model assets remain unchanged. The earlier smoke0004 verified its extended spatial vocabulary; recheck before submission.
+- Config: [0019-prior-elliot7145-routine850.json](inputs/0019-prior-elliot7145-routine850.json). Compared with native step1000, only name, model path and required output format differ. Generation remains greedy,4096output tokens, repetition1.05, TP1,16K context,4MP cap, min pixels65536,max_num_seqs64,batch64,four GPU replicas.
+- Manifest: `manifests/benchmark_850_v4.jsonl`,850queries/22groups, SHA256 `76d50a246b1e463af3ed258aa723d2ed5a249bafb10b3d402bf52b33df519bc1`.
+- Protocol: canonical elliot-loc tasks with the old model’s `mixed_special_xyxy_grouped_all_instances_v2` response instructions and decoder. It retains atomic coordinate tokens until decoding, then converts0–1000 xyxy/xy coordinates to original-image pixels. GUI boxes become centers only at scoring. Do not send this checkpoint through the strict ordinary-number decoder.
+- Comparator: native campaign step1000/run0017 and eventual step5000/run0016. Same requests, GT, scorer and generation limits; tokenizer/prompt/output-format differences are required model contracts and must remain explicit. This is a practical checkpoint comparison, not a controlled ablation of training data/optimizer/lineage or training duration.
+- Existing evaluator protocol code: `830b40bb3b6755e087dbd6fd18ddeb34191eb148`; no adapter/decoder/scorer implementation changes. Actual launcher checkout revision will be recorded at submission.
+- Runtime: same isolated evaluator Python as runs0015–0018 (torch2.11.0+cu129,vLLM0.24.0+cu129,transformers5.12.1). Reuse the compiled FasterEvaluate binary from the existing canonical worktree; heavy artifacts stay on Leonardo.
+
+## Why the existing full predictions cannot substitute for this run
+
+The historical full result is at `/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/full/worker-safe-v006-59984237-v5-final-step7145`.
+Its scores match validation SHA256 `e432a891a6aff1ecbd2bedbac9909cc064e62bfcb0067dcd51b298057f01c2b8`:228133samples,44groups,zero scorer errors. Prediction file SHA256 is `e77818481b8aee0e53f44361a747b913acd0b217ace008ced43c05d971d8e3f5`.
+
+Read-only audit normalized the old `:qNNNN` suffix only to look for candidate source rows, then compared dataset/task/protocol/image/categories and GT (instance order ignored; numeric values rounded to1e-6 for comparison; masks preserved). All850base IDs exist, but only739requests match exactly, with no ambiguous exact matches. The other111differ in requested labels and/or GT; for example OCR and pointing queries use different request grouping. No predictions were selected, combined or rescored from that incomplete match. Fresh inference on the exact850manifest avoids hiding those differences.
+
+## Preflight and launch
+
+Before submission: verify model shards/assets exist, the tokenizer still has1001distinct atomic coordinate tokens, current decoder reproduces the saved seven-query smoke outputs, and no existing job/output belongs to this run. Commit/push the config and command before GPU execution.
+
+The selected worktree must be a clean committed/pushed Git revision; record its actual hash and do not mutate it during evaluation.
+
+```bash
+cd /leonardo_work/EUHPC_E07_125/nas/elliot-localization-eval-prior-comparison
+export EVAL_REPO="$PWD"
+export EVAL_PYTHON=/leonardo_work/EUHPC_E07_125/nas/envs/elliot-vllm-eval/bin/python
+export EVAL_DATA=/leonardo_scratch/large/userexternal/auselis0/elliot-locate-eval/EvalData
+export CONFIG="$PWD/runs/inputs/0019-prior-elliot7145-routine850.json"
+export MANIFEST="$PWD/manifests/benchmark_850_v4.jsonl"
+export OUTPUT_DIR=/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/0019-prior-elliot7145-routine850
+export PROMPT_FAMILY=elliot-loc BATCH_SIZE=64 MAX_NEW_TOKENS=4096
+export EXPECTED_MANIFEST_SHA256=76d50a246b1e463af3ed258aa723d2ed5a249bafb10b3d402bf52b33df519bc1
+unset PYTHONPATH
+mkdir -p "$OUTPUT_DIR/logs"
+sbatch --parsable --job-name=elliot-prior0019 --time=02:00:00 \
+ --output="$OUTPUT_DIR/logs/%x-%j.out" --error="$OUTPUT_DIR/logs/%x-%j.err" \
+ orchestration/vllm_benchmark.sbatch
+```
+
+The existing batch script validates plugin/scorer imports, runs exactly four shards, merges with exact manifest-ID coverage checks and scores automatically. Output: `/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/0019-prior-elliot7145-routine850/{predictions.jsonl,scores/scores.json,logs/}`.
+
+Actual job, runtime, parse coverage, caps, errors and scores remain pending. Keep empty/capped/error rows in the evaluation; do not relabel outputs or change prompts after observing scores.
