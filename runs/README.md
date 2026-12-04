@@ -31,5 +31,5 @@ combining comparisons; no duplicate full inference has been submitted.
 | [0013](0013-grpo300-full.md) | Elliot GRPO v003 step 300 | fresh canonical full suite | Completed 0:0: 62986106; 228133 / 44 groups / 0 errors |
 
 | [0014](0014-original25k-native-pilot-smoke7.md) | original25k native full-FT pilot | smoke7 | Completed 66127525: 7/7 scored, zero errors; 4/7 nonempty; zero scores (compatibility only) |
-| [0015](0015-original25k-native-baseline850.md) | original25k-native-baseline850 | routine850 matched native-number protocol | 66128074 submitted |
+| [0015](0015-original25k-native-baseline850.md) | original25k-native-baseline850 | routine850 matched native-number protocol | Completed 66128074: 850/850, 22 groups, 0 errors; native protocol |
 | [0016](0016-native80-findit20-step5000-routine850.md) | native80-findit20-step5000-routine850 | routine850 matched native-number protocol | 66128203 pending verified export |

@@ -1,6 +1,6 @@
 # 0015 — original25k-native-baseline850
 
-Status: SUBMITTED, job **66128074**, executed checkout `2af8d0d`. Matched native-number routine850 comparison; no accuracy claim yet.
+Status: COMPLETED, job **66128074**, Slurm `0:0`, elapsed `00:09:15`, executed checkout `2af8d0d`. Matched native-number routine850 comparison; no accuracy claim yet.
 
 - Model: `/leonardo_scratch/large/userexternal/auselis0/elliot-sft-recovery/models/sft25k/acde5302988caa102c2ec489c84c9712b341dc86`. Original generalist25k, before any localization updates.
 - Tokenizer: original25k unextended 248077 vocabulary; processor assets from the same base.
@@ -29,4 +29,33 @@ sbatch --parsable --job-name=elliot-native0015 --time=02:00:00 \
  orchestration/vllm_benchmark.sbatch
 ```
 
-Job 66128074 is running; actual coverage, runtime and scores pending. Check jobs and existing output before submission.
+Coverage: 850/850 predictions, 22 dataset/protocol groups, zero evaluator errors, 56/850 nonempty decoded predictions. Most original25k responses do not follow the newly requested localization format; these are results for this explicit native-number contract, not historical best-localizer scores. Check jobs and existing output before submission.
+
+## Actual baseline scores
+
+| Dataset/protocol | Primary score (%) | Nonempty / queries |
+|---|---:|---:|
+| box/COCO | 0.0000 | 0 / 50 |
+| box/Dense200 | 0.1636 | 8 / 50 |
+| box/DocLayNet | 0.3138 | 19 / 50 |
+| box/HierText | 0.1000 | 3 / 50 |
+| box/HumanRef | 0.0000 | 0 / 50 |
+| box/IC15 | 0.6000 | 1 / 50 |
+| box/LVIS | 0.0000 | 1 / 50 |
+| box/M6Doc | 0.4242 | 14 / 50 |
+| box/RefCOCOg_test | 2.0000 | 1 / 50 |
+| box/RefCOCOg_val | 0.0000 | 0 / 50 |
+| box/SROIE | 0.0000 | 5 / 50 |
+| box/TotalText | 0.0000 | 0 / 50 |
+| box/VisDrone | 0.0000 | 0 / 50 |
+| gui/screenspot_v2 | 0.0000 | 0 / 50 |
+| gui/sspro | 0.0000 | 3 / 50 |
+| point/COCO | 0.0000 | 0 / 15 |
+| point/Dense200 | 0.0000 | 0 / 15 |
+| point/HumanRef | 0.0000 | 0 / 15 |
+| point/LVIS | 0.0000 | 0 / 15 |
+| point/RefCOCOg_test | 0.0000 | 0 / 10 |
+| point/RefCOCOg_val | 0.0000 | 1 / 15 |
+| point/VisDrone | 0.0000 | 0 / 15 |
+
+Canonical result: `scores/scores.json` in the output directory above. Inference used four A100 GPUs; 9m15s elapsed is approximately 0.617 allocated GPU-hours including startup.
