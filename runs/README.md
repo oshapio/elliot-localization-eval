@@ -32,4 +32,4 @@ combining comparisons; no duplicate full inference has been submitted.
 
 | [0014](0014-original25k-native-pilot-smoke7.md) | original25k native full-FT pilot | smoke7 | Completed 66127525: 7/7 scored, zero errors; 4/7 nonempty; zero scores (compatibility only) |
 | [0015](0015-original25k-native-baseline850.md) | original25k-native-baseline850 | routine850 matched native-number protocol | 66128074 submitted |
-| [0016](0016-native80-findit20-step5000-routine850.md) | native80-findit20-step5000-routine850 | routine850 matched native-number protocol | Planned |
+| [0016](0016-native80-findit20-step5000-routine850.md) | native80-findit20-step5000-routine850 | routine850 matched native-number protocol | 66128203 pending verified export |
