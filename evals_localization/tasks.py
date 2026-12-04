@@ -187,6 +187,7 @@ def build_prompt(task, model, categories=None, expression=None, keypoints=None,
 
 
 MIXED_SPECIAL_XYXY_GROUPED = "mixed_special_xyxy_grouped_all_instances_v2"
+NATIVE_XYXY_GROUPED = "native_xyxy_grouped_all_instances_v1"
 LOCALIZATION_PROTOCOL_ID = "localization-v5-cardinality-neutral-trained-contract"
 
 
@@ -293,4 +294,11 @@ def build_prompt_for_entry(entry, model, output_format=None):
         if model != "elliot-loc":
             raise ValueError(f"{output_format} is only defined for elliot-loc")
         return _mixed_special_prompt(entry, prompt)
+    if output_format == NATIVE_XYXY_GROUPED:
+        if model != "elliot-loc":
+            raise ValueError(f"{output_format} is only defined for elliot-loc")
+        grouped = _mixed_special_prompt(entry, prompt)
+        grouped = grouped.replace("requested JSON-like structure", "requested valid JSON object")
+        return (grouped + "\nUse ordinary integer coordinates from 0 to 1000. "
+                "Each JSON key is a label and its value is a list of coordinate arrays.")
     raise ValueError(f"Unknown output format: {output_format}")

@@ -66,11 +66,15 @@ def _chosen_token_logprobs(output):
 
 def create_adapter(config):
     output_format = config.get("output_format", "ref_box")
-    if output_format not in {"ref_box", "mixed_special_xyxy_grouped_all_instances_v2"}:
+    native = output_format == "native_xyxy_grouped_all_instances_v1"
+    if output_format not in {"ref_box", "mixed_special_xyxy_grouped_all_instances_v2",
+                             "native_xyxy_grouped_all_instances_v1"}:
         raise ValueError(f"Unknown Elliot output_format: {output_format}")
     decoder = decode
-    if output_format == "mixed_special_xyxy_grouped_all_instances_v2":
+    if output_format == "mixed_special_xyxy_grouped_all_instances_v2" or native:
         from decoders.mixed_special import decode as decoder
+        if native:
+            decoder = partial(decoder, allow_special_tokens=False, allow_grouped_lines=False)
 
     from vllm import LLM, SamplingParams
     from elliot_vllm import configure_hf_config
