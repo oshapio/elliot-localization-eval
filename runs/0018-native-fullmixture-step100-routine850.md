@@ -1,6 +1,6 @@
 # 0018 — Full-mixture pilot step100: matched routine850
 
-Status: EXPORT_SUBMITTED, job66136277; inference not submitted. Supplemental quality check of completed full-mixture pilot66132923 (100 updates, COMPLETED0:0), while the independent fresh5000update production66130377 waits for priority. This does not replace run0016 or the5000update goal. No quality result is claimed yet.
+Status: INFERENCE_RUNNING, job**66136447**, four GPUs. Export**66136277** completed0:0 in3m37s and verification passed. Supplemental quality check of completed full-mixture pilot66132923 (100 updates, COMPLETED0:0), while the independent fresh5000update production66130377 waits for priority. This does not replace run0016 or the5000update goal. No quality result is claimed yet.
 
 - Training: original generalist25k initialization, all LLM/ViT/projector modules trainable, Muon, pilot job66132923, training revision `a23224d`.
 - DCP source: `/leonardo_scratch/large/userexternal/auselis0/jupiter-based-vlm-training-runs/native-fullmixture-pilot-0007-v001/checkpoints/checkpoint-step-100`. Pilot completion, checkpoint metadata and32loader states are verified. Preserve the checkpoint unchanged.
@@ -12,9 +12,9 @@ Status: EXPORT_SUBMITTED, job66136277; inference not submitted. Supplemental qua
 - Preparation:104-view capped source reservoirs, family-balanced regular80% + verified historical FindIt36 20%, no synthetic examples. Dataset build and media proof passed; not an exact replay of historical best-localizer training.
 - Evaluator protocol code: `830b40bb3b6755e087dbd6fd18ddeb34191eb148`; actual launcher checkout revision will be captured at submission.
 
-## Prepared export command — only after the completed checkpoint is observed
+## Export command — executed as66136277
 
-This command is prepared, not executed. Confirm pilot66132923 completed0:0 and checkpoint metadata exists; inspect jobs/output before submission.
+Executed after pilot66132923 completed0:0 and checkpoint metadata was verified; existing jobs/output were checked to prevent duplication.
 
 ```bash
 cd /leonardo_work/EUHPC_E07_125/nas/jupiter-localization-native-export
@@ -29,7 +29,7 @@ sbatch --parsable --job-name=loc-native-export100 \
 
 Require `hf_export-step100/DCP_EXPORT_VERIFIED.json` with status PASS before the inference command below. Record the actual export job ID in this receipt.
 
-## Prepared command — run after verified export
+## Inference command — executed as66136447 after verified export
 
 ```bash
 cd /leonardo_work/EUHPC_E07_125/nas/elliot-localization-eval-native-comparison
@@ -48,6 +48,8 @@ sbatch --parsable --job-name=elliot-native0018 --time=02:00:00 \
  orchestration/vllm_benchmark.sbatch
 ```
 
-Exact export/inference job IDs, actual coverage, runtime and scores remain pending. Inspect jobs/output before submission; do not duplicate this evaluation.
+Actual inference coverage, runtime and scores remain pending. Do not duplicate this evaluation.
 
-Export submission: **66136277**, existing native exporter763a979, one GPU. Evaluator checkout deployed at `5ba66e30e1b217a90aa37513891ca87bcfa83d10`; actual inference revision will be captured at launch. Export proof, inference coverage and scores are pending.
+Export66136277 completed0:0:761 tensors,4.30GiB, all shapes match the original base, all tensors finite, tokenizer and processor assets byte-identical. Proof: `hf_export-step100/DCP_EXPORT_VERIFIED.json` under the pilot root. Representative LLM, ViT and projector matrices all changed versus original25k (`WEIGHT_UPDATES_VERIFIED.json`, one matrix per component; does not assert every parameter changed).
+
+Inference66136447 uses checkout `5ba66e30e1b217a90aa37513891ca87bcfa83d10`, identical evaluator code/settings to baseline0015; only config name/model path differ. Runtime: torch2.11.0+cu129, vLLM0.24.0+cu129, transformers5.12.1, Pillow12.3.0. Plugin resolves inside the selected evaluator checkout. Output is the OUTPUT_DIR above; logs are `logs/elliot-native0018-66136447.out` and `.err`, predictions `predictions.jsonl`, scores `scores/scores.json`. No quality result yet.

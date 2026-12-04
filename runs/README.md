@@ -34,4 +34,4 @@ combining comparisons; no duplicate full inference has been submitted.
 | [0015](0015-original25k-native-baseline850.md) | original25k-native-baseline850 | routine850 matched native-number protocol | Completed 66128074: 850/850, 22 groups, 0 errors; native protocol |
 | [0016](0016-native80-findit20-step5000-routine850.md) | native80-findit20-step5000-routine850 | routine850 matched native-number protocol | 66130453 pending training/export; data build PASS; earlier deps cancelled |
 | [0017](0017-native80-findit20-step1000-routine850.md) | native step1000 | matched early routine850 | Planned; no checkpoint/export yet |
-| [0018](0018-native-fullmixture-step100-routine850.md) | full-mixture pilot step100 | matched supplemental routine850 | Export66136277 submitted; completed training66132923; inference pending |
+| [0018](0018-native-fullmixture-step100-routine850.md) | full-mixture pilot step100 | matched supplemental routine850 | Inference66136447 running; export66136277 PASS; completed training66132923 |
