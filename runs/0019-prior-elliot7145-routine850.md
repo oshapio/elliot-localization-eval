@@ -1,6 +1,6 @@
 # 0019 — Prior pre-RL Elliot local7145 on the same routine850 requests
 
-Status: PREPARED; no job or scores yet. A fresh evaluation, not another training run.
+Status: archived routine850 predictions recovered and request identity verified. No new GPU inference submitted. Current canonical rescoring pending. The originally prepared fresh-inference command below was not executed.
 
 - Model: historical worker-safe run093 local7145, HF export60043667 at `/leonardo_scratch/large/userexternal/auselis0/elliot-localization/cache/eval-hf-exports/60043667`. Its own tokenizer, processor and model assets remain unchanged. The earlier smoke0004 verified its extended spatial vocabulary; recheck before submission.
 - Config: [0019-prior-elliot7145-routine850.json](inputs/0019-prior-elliot7145-routine850.json). Compared with native step1000, only name, model path and required output format differ. Generation remains greedy,4096output tokens, repetition1.05, TP1,16K context,4MP cap, min pixels65536,max_num_seqs64,batch64,four GPU replicas.
@@ -45,3 +45,21 @@ The existing batch script validates plugin/scorer imports, runs exactly four sha
 Actual job, runtime, parse coverage, caps, errors and scores remain pending. Keep empty/capped/error rows in the evaluation; do not relabel outputs or change prompts after observing scores.
 
 Preflight correction: an initial auxiliary image check incorrectly joined historical `image_path` values under EvalData, which fails for ScreenSpot stored in a separate directory. Inference uses the manifest’s explicit `image_file` paths. Check those exact paths; do not rewrite the manifest, relocate images or change the evaluator. Historical seven-query decoder parity uses the same resolved image locations. No GPU job had been submitted when this check failed.
+
+## Recovered routine850 results — avoids redundant GPU inference
+
+The full-suite mismatch above does not apply to the separately archived routine850 results. Found29 routine checkpoints at evaluations/auto/worker-safe-v006-59984237-v5/step_*/scores/scores.json, steps250 through7000 every250, plus7145. For all29, validation reports850 samples/zero errors, manifest SHA matches today’s76d50a..., score hash matches validation, and all850 saved requests match current IDs, dataset/task/protocol/image/categories/GT exactly. Predictions can be in either predictions.jsonl or predictions/predictions.jsonl. No answers combined or relabelled.
+
+[Archived curve and per-checkpoint provenance](../results/worker-safe-v006-curve.json). These are historical scores, not yet proof of parity with the current scorer. Old atomic-token prompts/decoder differ intentionally from the new ordinary-number model contract. Same requests do not make the training recipes a controlled ablation.
+
+Before any further GPU inference, rescore the existing7145 predictions unchanged through this repository:
+
+```bash
+cd /leonardo_work/EUHPC_E07_125/nas/elliot-localization-eval-checkpoint-curve
+/leonardo_work/EUHPC_E07_125/nas/envs/elliot-vllm-eval/bin/python evaluator/score.py \
+ --predictions /leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/auto/worker-safe-v006-59984237-v5/step_0007145/predictions.jsonl \
+ --eval-data /leonardo_scratch/large/userexternal/auselis0/elliot-locate-eval/EvalData \
+ --output-dir /leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/0019-prior-elliot7145-routine850/scores
+```
+
+This is CPU scoring only. Preserve historical predictions and scores. Record actual revision and compare all family/group metrics before calling scorer parity verified.
