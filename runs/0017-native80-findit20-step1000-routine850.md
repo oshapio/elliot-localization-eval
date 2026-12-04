@@ -1,6 +1,6 @@
 # 0017 — Native localization step1000: matched early routine850
 
-Status: INFERENCE_SUBMITTED, job **66143930**. Export **66143582** completed0:0 with PASS; no evaluation results yet. This is an early quality check alongside the continuing 5000-update target, not a replacement for run0016.
+Status: COMPLETED, job **66143930**, exit0:0, elapsed8m39s on4 GPUs (approximately0.577GPU-hours). Export **66143582** completed0:0 with PASS. Coverage850/850 across22 groups; zero runtime/scorer errors. This is an early quality check alongside the continuing 5000-update target, not a replacement for run0016.
 
 - Training: original generalist25k initialization, all LLM/ViT/projector modules trainable, Muon, production job66137968, training revision `a23224d`.
 - DCP source: `/leonardo_scratch/large/userexternal/auselis0/jupiter-based-vlm-training-runs/native80-findit20-0006-v002/checkpoints/checkpoint-step-1000`. Before export, require `.metadata` and a later logged training update confirming checkpoint completion; the original checkpoint stays unchanged.
@@ -48,7 +48,7 @@ sbatch --parsable --job-name=elliot-native0017 --time=02:00:00 \
  orchestration/vllm_benchmark.sbatch
 ```
 
-Export66143582 completed0:0; inference66143930 submitted. Actual coverage, runtime and scores remain pending. Inspect jobs/output before submission; do not duplicate this evaluation.
+Export66143582 completed0:0; inference66143930 submitted. Coverage, runtime and scores are recorded below. Inspect jobs/output before submission; do not duplicate this evaluation.
 
 Production queue replacement: old66130377 cancelled with zero runtime before any checkpoint/log; identical higher-priority job66137968 now owns the same fresh output path. Step1000 export66143582 and inference66143930 were subsequently submitted after verification.
 
@@ -57,3 +57,48 @@ Checkpoint verification: training resumed through step1007; nonempty DCP metadat
 Export submission**66143582** uses unchanged native exporter revision `763a9791f096575790efc30de6be5fb278d041de`. Inference waits for completed0:0 export and PASS in `hf_export-step1000/DCP_EXPORT_VERIFIED.json`. Main training66137968 continues toward5000.
 
 Export66143582 completed0:0: all761 tensor shapes match, all tensors finite, tokenizer/processor assets identical, DCP metadata SHA matches the checkpoint proof above. Inference66143930 uses canonical Git worktree revision `5ba66e30e1b217a90aa37513891ca87bcfa83d10`, protocol source `830b40bb3b6755e087dbd6fd18ddeb34191eb148`, unchanged prepared command. Queue/output checked before submission; no duplicate evaluation.
+
+## Matched comparison after completion
+
+Ordered850 unique sample IDs match baseline0015 and pilot0018; all22 groups match, with zero scoring errors. Primary family metrics ×100 (different families use different metrics; these are not all accuracy/AP). Routine850 is a small comparison suite, not a full benchmark or the historical best-localizer reproduction.
+
+| Family | Original25k | Pilot100 | Step1000 |
+|---|---:|---:|---:|
+| common_detection | 0.00 | 38.79 | 53.37 |
+| dense_detection | 0.08 | 0.53 | 4.38 |
+| document_layout | 0.37 | 5.03 | 23.97 |
+| gui_grounding | 0.00 | 35.00 | 51.00 |
+| ocr_localization | 0.18 | 2.63 | 29.23 |
+| pointing | 0.00 | 38.49 | 50.25 |
+| referring | 0.67 | 58.24 | 74.79 |
+
+| Group | Primary metric | Step1000 ×100 |
+|---|---|---:|
+| box/COCO | F1@0.5, F1@0.95, F1@mean | 51.88 |
+| box/Dense200 | F1@0.5, F1@0.55, F1@0.6, F1@0.65, F1@0.7, F1@0.75, F1@0.8, F1@0.85, F1@0.9, F1@0.95, F1@mean | 3.60 |
+| box/DocLayNet | F1@0.5, F1@0.55, F1@0.6, F1@0.65, F1@0.7, F1@0.75, F1@0.8, F1@0.85, F1@0.9, F1@0.95, F1@mean | 29.89 |
+| box/HierText | F1@0.5, F1@0.55, F1@0.6, F1@0.65, F1@0.7, F1@0.75, F1@0.8, F1@0.85, F1@0.9, F1@0.95, F1@mean | 17.24 |
+| box/HumanRef | F1@0.5, F1@0.55, F1@0.6, F1@0.65, F1@0.7, F1@0.75, F1@0.8, F1@0.85, F1@0.9, F1@0.95, F1@mean | 52.38 |
+| box/IC15 | F1@0.5, F1@0.55, F1@0.6, F1@0.65, F1@0.7, F1@0.75, F1@0.8, F1@0.85, F1@0.9, F1@0.95, F1@mean | 30.36 |
+| box/LVIS | F1@0.5, F1@0.95, F1@mean | 54.85 |
+| box/M6Doc | F1@0.5, F1@0.55, F1@0.6, F1@0.65, F1@0.7, F1@0.75, F1@0.8, F1@0.85, F1@0.9, F1@0.95, F1@mean | 18.05 |
+| box/RefCOCOg_test | F1@0.5, F1@0.55, F1@0.6, F1@0.65, F1@0.7, F1@0.75, F1@0.8, F1@0.85, F1@0.9, F1@0.95, F1@mean, Acc@IoU0.5 | 90.00 |
+| box/RefCOCOg_val | F1@0.5, F1@0.55, F1@0.6, F1@0.65, F1@0.7, F1@0.75, F1@0.8, F1@0.85, F1@0.9, F1@0.95, F1@mean, Acc@IoU0.5 | 82.00 |
+| box/SROIE | F1@0.5, F1@0.55, F1@0.6, F1@0.65, F1@0.7, F1@0.75, F1@0.8, F1@0.85, F1@0.9, F1@0.95, F1@mean | 34.66 |
+| box/TotalText | F1@0.5, F1@0.55, F1@0.6, F1@0.65, F1@0.7, F1@0.75, F1@0.8, F1@0.85, F1@0.9, F1@0.95, F1@mean | 34.66 |
+| box/VisDrone | F1@0.5, F1@0.55, F1@0.6, F1@0.65, F1@0.7, F1@0.75, F1@0.8, F1@0.85, F1@0.9, F1@0.95, F1@mean | 5.16 |
+| gui/screenspot_v2 | accuracy, n, by_type, by_source | 82.00 |
+| gui/sspro | accuracy, n, by_type, by_source | 20.00 |
+| point/COCO | F1@0.5, F1@mean | 79.95 |
+| point/Dense200 | F1@0.5, F1@mean | 15.99 |
+| point/HumanRef | F1@0.5, F1@mean | 35.40 |
+| point/LVIS | F1@0.5, F1@mean | 61.17 |
+| point/RefCOCOg_test | F1@0.5, F1@mean | 60.00 |
+| point/RefCOCOg_val | F1@0.5, F1@mean | 73.33 |
+| point/VisDrone | F1@0.5, F1@mean | 25.89 |
+
+Diagnostics:831 nonempty decoded predictions;19 responses hit4096-token cap (Dense2009, VisDrone6, M6Doc1, HierText2, SROIE1), zero retries. All831 uncapped token sequences ended with original tokenizer im_end ID248046. Capped/empty outputs remain in scoring; nothing excluded or relabelled.
+
+Raw/decoder check: `box:COCO:000178` produces ordinary grouped JSON with first person box `[1,769,50,934]`, decoded `[0.64,328.363,32.0,398.818]` in original-image pixels. This confirms the expected normalization mapping for this example, not correctness of every predicted object.
+
+Artifacts: `/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/0017-native80-findit20-step1000-routine850/{predictions.jsonl,scores/scores.json,logs/}`. Prediction statuses all850 `ok`; quality failures and truncated answers are distinct from runtime errors.
