@@ -1,6 +1,6 @@
 # 0016 — native80-findit20-step5000-routine850
 
-Status: PLANNED. Matched native-number routine850 comparison; no accuracy claim yet.
+Status: PREPARED with training job 66128191 and verified-export job 66128200 dependencies. Matched native-number routine850 comparison; no accuracy claim yet.
 
 - Model: `/leonardo_scratch/large/userexternal/auselis0/jupiter-based-vlm-training-runs/native80-findit20-0006-v002/hf_export-step5000`. New original25k-initialized, all-module Muon localization campaign after 5000 updates; export validation required.
 - Tokenizer: original25k unextended 248077 vocabulary; processor assets from the same base.
@@ -24,9 +24,11 @@ export PROMPT_FAMILY=elliot-loc BATCH_SIZE=64 MAX_NEW_TOKENS=4096
 export EXPECTED_MANIFEST_SHA256=76d50a246b1e463af3ed258aa723d2ed5a249bafb10b3d402bf52b33df519bc1
 unset PYTHONPATH
 mkdir -p "$OUTPUT_DIR/logs"
-sbatch --parsable --job-name=elliot-native0016 --time=02:00:00 \
+sbatch --parsable --dependency=afterok:66128200 --job-name=elliot-native0016 --time=02:00:00 \
  --output="$OUTPUT_DIR/logs/%x-%j.out" --error="$OUTPUT_DIR/logs/%x-%j.err" \
  orchestration/vllm_benchmark.sbatch
 ```
 
 Job ID, actual coverage, runtime and scores pending. Check jobs and existing output before submission.
+
+Execution chain: CPU preparation 66127740 → all-module 32-GPU training 66128191 → DCP/HF validation 66128200 → this evaluation. Export uses private training revision `763a9791f096575790efc30de6be5fb278d041de`. A failed dependency prevents downstream GPU execution.
