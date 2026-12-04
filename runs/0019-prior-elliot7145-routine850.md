@@ -43,3 +43,5 @@ sbatch --parsable --job-name=elliot-prior0019 --time=02:00:00 \
 The existing batch script validates plugin/scorer imports, runs exactly four shards, merges with exact manifest-ID coverage checks and scores automatically. Output: `/leonardo_scratch/large/userexternal/auselis0/elliot-localization/evaluations/0019-prior-elliot7145-routine850/{predictions.jsonl,scores/scores.json,logs/}`.
 
 Actual job, runtime, parse coverage, caps, errors and scores remain pending. Keep empty/capped/error rows in the evaluation; do not relabel outputs or change prompts after observing scores.
+
+Preflight correction: an initial auxiliary image check incorrectly joined historical `image_path` values under EvalData, which fails for ScreenSpot stored in a separate directory. Inference uses the manifest’s explicit `image_file` paths. Check those exact paths; do not rewrite the manifest, relocate images or change the evaluator. Historical seven-query decoder parity uses the same resolved image locations. No GPU job had been submitted when this check failed.
