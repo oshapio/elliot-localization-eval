@@ -2,7 +2,7 @@
   "historical_run": "093 worker-safe v006 mediaaudited",
   "training_job": "59984237",
   "manifest_sha256": "76d50a246b1e463af3ed258aa723d2ed5a249bafb10b3d402bf52b33df519bc1",
-  "scope": "Archived scores; current-scorer parity pending. Old atomic-token protocol differs from new native-number protocol. Not a controlled training ablation.",
+  "scope": "Archived29-checkpoint curve with request/GT identity and score hashes verified. Current canonical CPU rescoring of7145 completed0:0 and family metrics match exactly; full per-group JSON parity inspection pending. Old atomic-token protocol differs from new native-number protocol. Not a controlled training ablation.",
   "checkpoints": [
     {
       "step": 250,

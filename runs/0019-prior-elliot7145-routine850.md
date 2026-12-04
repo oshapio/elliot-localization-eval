@@ -1,6 +1,6 @@
 # 0019 — Prior pre-RL Elliot local7145 on the same routine850 requests
 
-Status: archived routine850 predictions recovered and request identity verified. No new GPU inference submitted. Current canonical rescoring pending. The originally prepared fresh-inference command below was not executed.
+Status: archived routine850 predictions recovered and request identity verified. No new GPU inference submitted. Current canonical CPU rescoring completed0:0 at2026-12-04T12:25Z; family values match the archived results. Full JSON parity inspection remains pending SSH renewal. The originally prepared fresh-inference command below was not executed.
 
 - Model: historical worker-safe run093 local7145, HF export60043667 at `/leonardo_scratch/large/userexternal/auselis0/elliot-localization/cache/eval-hf-exports/60043667`. Its own tokenizer, processor and model assets remain unchanged. The earlier smoke0004 verified its extended spatial vocabulary; recheck before submission.
 - Config: [0019-prior-elliot7145-routine850.json](inputs/0019-prior-elliot7145-routine850.json). Compared with native step1000, only name, model path and required output format differ. Generation remains greedy,4096output tokens, repetition1.05, TP1,16K context,4MP cap, min pixels65536,max_num_seqs64,batch64,four GPU replicas.
@@ -63,3 +63,9 @@ cd /leonardo_work/EUHPC_E07_125/nas/elliot-localization-eval-checkpoint-curve
 ```
 
 This is CPU scoring only. Preserve historical predictions and scores. Record actual revision and compare all family/group metrics before calling scorer parity verified.
+
+CPU rescore completed0:0 through evaluator checkout0e98658, same scorer code as0017. Output reports850 samples/22 groups. Family metrics match archived7145 exactly: detection0.6595357127302188, dense0.32536563687249387, layout0.5726613897795196, GUI0.66, OCR0.6347732752399906, pointing0.6858593743126474, referring0.8729481481481481. Full per-group JSON equality remains to be inspected; do not extend family equality to uninspected diagnostics.
+
+Model preflight independently passed: all850 actual image_file paths exist, all7 saved old-smoke decoded predictions reproduced,1001 atomic token IDs248077–249077 verified,761 indexed tensors and three model-shard hashes recorded in OUTPUT_DIR/PREFLIGHT.json. No fresh GPU inference is needed or submitted.
+
+SSH certificate expired2026-12-04T12:25:24Z after the CPU rescore. Running Slurm jobs are independent; remote observation and new evaluation submissions require renewal. The attempted intermediate-evaluation submission failed at SSH authentication before any remote command ran; no evaluation job ID was returned.
