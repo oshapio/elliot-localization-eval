@@ -98,3 +98,5 @@ Primary family scores ×100; this small fixed850-query suite is not the full loc
 Token-cap hits by dataset: COCO=2, LVIS=3, Dense200=8, VisDrone=20, DocLayNet=4, M6Doc=7, HierText=1.
 
 Inference allocated GPU time:4×8m53s≈0.592GPU-hours including startup; export1×3m37s≈0.060GPU-hours. The independent32GPU5000update training66130377 is still pending priority; its existing export/evaluation chain is unchanged.
+
+Targeted follow-up: all805uncapped output token sequences ended in token248046 (`<|im_end|>`, the original tokenizer EOS). The training encoder at a23224d includes that message-end token in assistant labels. All5356prepared COCO rows were inspected;3578JSON-format targets contained80distinct labels and zero “in the image” suffix labels. These checks cover observed stopping, the encoder code and the JSON subset of one source view; they do not prove whole-corpus labeling or runtime masking correctness. No pipeline/scorer patch is justified by these targeted observations; retain the45cap cases and recheck later checkpoints.
