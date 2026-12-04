@@ -1,6 +1,6 @@
 # 0016 — native80-findit20-step5000-routine850
 
-Status: PREPARED replacement evaluation, not submitted yet. New higher-priority training**66137968** → verified export**66138041** → this evaluation. Old chain66130377/66130427/66130453/66130465 was cancelled before any execution (all0:0, zero elapsed, no checkpoint/log). The prepared data, model settings and evaluator are unchanged.
+Status: SUBMITTED replacement evaluation**66138081**, pending export66138041 after running training66137968. New higher-priority training**66137968** → verified export**66138041** → this evaluation. Old chain66130377/66130427/66130453/66130465 was cancelled before any execution (all0:0, zero elapsed, no checkpoint/log). The prepared data, model settings and evaluator are unchanged.
 
 - Model: `/leonardo_scratch/large/userexternal/auselis0/jupiter-based-vlm-training-runs/native80-findit20-0006-v002/hf_export-step5000`. New original25k-initialized, all-module Muon localization campaign after 5000 updates; export validation required.
 - Tokenizer: original25k unextended 248077 vocabulary; processor assets from the same base.
@@ -42,3 +42,5 @@ Completed dataset build: CPU66130178, 0:0, 1,875,937 examples over eight indexed
 ## Queue replacement — no training/inference duplicated
 
 The in-place QoS update returned a permission error and retained the old effective priority despite changing the displayed name. Test-only fresh submissions estimated the higher-priority route this morning versus Dec11 for the low-priority route; these are not guaranteed reservations. The main was held and verified unstarted, all four old jobs were cancelled and verified terminal with zero elapsed, then exactly one unchanged training66137968 was submitted using qos_llm_prod. Its squeue/sprio priorities agree near268k. New export66138041 follows that job. Original25k initialization,32GPUs,allmodules,Muon,5000updates,1000saveinterval,12h limit and prepared manifest remain unchanged. Baseline0015 and supplemental pilot0018 are completed and will not be rerun.
+
+Replacement evaluation submission66138081 uses the exact command above and evaluator checkout `5ba66e30e1b217a90aa37513891ca87bcfa83d10` (runtime code unchanged). Training66137968 started2026-12-04T05:09:17Z on8nodes/32GPUs, original25k fresh initialization, all LLM/ViT/projector flags true and expected Muon groups. Final quality and850coverage remain pending. CPU comparison report66138177 follows this evaluation.
