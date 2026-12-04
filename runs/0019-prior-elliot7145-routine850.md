@@ -87,3 +87,5 @@ Archived family primary metrics ×100; each family has its own metric. The full2
 | 7145 | 65.95 | 32.54 | 57.27 | 66.00 | 63.48 | 68.59 | 87.29 |
 
 This final historical stage starts strong by step250 and has small, non-monotonic changes afterward. Do not describe it as a fresh-base learning curve. The new original25k campaign begins from a generalist model with a different output contract, trains all modules, and consumes32 packed rows/update versus260 in the old stage. At5000 new updates it consumes160000 rows; old7145 consumed1857700 rows in this stage alone. No claim that these row counts equal identical token budgets or source-example counts.
+
+Post-renewal parity inspection: all family and group metrics match the historical scores exactly. Full JSON differs only because the current scorer adds `invalid_target_dimensions` diagnostics to each of22 groups; no metric values differ. Retain the current scores rather than claiming byte-identical JSON. No new GPU inference submitted.
