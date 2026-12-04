@@ -1,6 +1,6 @@
 # 0015 — original25k-native-baseline850
 
-Status: PLANNED. Matched native-number routine850 comparison; no accuracy claim yet.
+Status: SUBMITTED, job **66128074**, executed checkout `2af8d0d`. Matched native-number routine850 comparison; no accuracy claim yet.
 
 - Model: `/leonardo_scratch/large/userexternal/auselis0/elliot-sft-recovery/models/sft25k/acde5302988caa102c2ec489c84c9712b341dc86`. Original generalist25k, before any localization updates.
 - Tokenizer: original25k unextended 248077 vocabulary; processor assets from the same base.
@@ -29,4 +29,4 @@ sbatch --parsable --job-name=elliot-native0015 --time=02:00:00 \
  orchestration/vllm_benchmark.sbatch
 ```
 
-Job ID, actual coverage, runtime and scores pending. Check jobs and existing output before submission.
+Job 66128074 is running; actual coverage, runtime and scores pending. Check jobs and existing output before submission.
