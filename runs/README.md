@@ -32,11 +32,11 @@ combining comparisons; no duplicate full inference has been submitted.
 
 | [0014](0014-original25k-native-pilot-smoke7.md) | original25k native full-FT pilot | smoke7 | Completed 66127525: 7/7 scored, zero errors; 4/7 nonempty; zero scores (compatibility only) |
 | [0015](0015-original25k-native-baseline850.md) | original25k-native-baseline850 | routine850 matched native-number protocol | Completed 66128074: 850/850, 22 groups, 0 errors; native protocol |
-| [0016](0016-native80-findit20-step5000-routine850.md) | native80-findit20-step5000-routine850 | routine850 matched native-number protocol | 66138081 pending export66138041; training66137968 RUNNING32GPUs; old chain cancelled unstarted |
+| [0016](0016-native80-findit20-step5000-routine850.md) | native80-findit20-step5000-routine850 | routine850 matched native-number protocol | Completed:850/850,22groups,0errors; scores recorded |
 | [0017](0017-native80-findit20-step1000-routine850.md) | native step1000 | matched early routine850 | Completed66143930:850/850,22groups,0errors; export66143582 PASS;19token caps retained |
 | [0018](0018-native-fullmixture-step100-routine850.md) | full-mixture pilot step100 | matched supplemental routine850 | Completed66136447:850/850,22groups,0errors; supplemental100steps;45token caps |
 
 | [0019](0019-prior-elliot7145-routine850.md) | prior pre-RL Elliot local7145 | exact routine850 requests; model-specific coordinate protocol | Archived routine850 recovered; all850requests match; canonical rescoring pending |
-| [0020](0020-native80-findit20-step2000-routine850.md) | native step2000 | matched routine850 learning curve | Export66173863 PASS; evaluation66174897 submitted |
-| [0021](0021-native80-findit20-step3000-routine850.md) | native step3000 | matched routine850 learning curve | Export66173864 PASS; evaluation66174901 submitted |
-| [0022](0022-native80-findit20-step4000-routine850.md) | native step4000 | matched routine850 learning curve | Export66173865 PASS; evaluation66174902 submitted |
+| [0020](0020-native80-findit20-step2000-routine850.md) | native step2000 | matched routine850 learning curve | Completed:850/850,22groups,0errors; scores recorded |
+| [0021](0021-native80-findit20-step3000-routine850.md) | native step3000 | matched routine850 learning curve | Completed:850/850,22groups,0errors; scores recorded |
+| [0022](0022-native80-findit20-step4000-routine850.md) | native step4000 | matched routine850 learning curve | Completed:850/850,22groups,0errors; scores recorded |

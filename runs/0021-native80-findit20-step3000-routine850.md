@@ -40,3 +40,17 @@ Output: OUTPUT_DIR/predictions.jsonl, scores/scores.json and logs/. Actual cover
 Submission: export66173864, unchanged763a979 exporter; checkpoint proof PASS re-read before submission and no matching export job/output existed. Evaluator checkout0e98658 committed/pushed in draft PR13. Durable export receipt: main run root/EXPORT3000_SUBMITTED.json.
 
 Evaluation submitted **66174901** at2026-12-04T12:32Z through clean committed/pushed evaluator checkout0e98658, using the prepared command unchanged. Export66173864 completed0:0 with761 finite tensors, matching shapes/assets and exact checkpoint metadata hash. Queue and outputs checked before submission; no duplicate evaluation. Durable receipt OUTPUT_DIR/submission.json. Coverage and scores pending.
+
+## Verified completion — inspected2026-12-07
+
+Completed0:0;850 unique predictions/22 groups/zero runtime or scorer errors. 25 capped responses retained. Score SHA256 `42a1298eb28ef62133c58108a53af242b06b2eee89e2263a1db38ae272699f26`.
+
+| Family | Primary metric ×100 |
+|---|---:|
+| common_detection | 57.24 |
+| dense_detection | 9.68 |
+| document_layout | 35.88 |
+| gui_grounding | 60.00 |
+| ocr_localization | 43.18 |
+| pointing | 53.13 |
+| referring | 83.77 |
