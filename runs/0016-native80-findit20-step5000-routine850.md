@@ -44,3 +44,33 @@ Completed dataset build: CPU66130178, 0:0, 1,875,937 examples over eight indexed
 The in-place QoS update returned a permission error and retained the old effective priority despite changing the displayed name. Test-only fresh submissions estimated the higher-priority route this morning versus Dec11 for the low-priority route; these are not guaranteed reservations. The main was held and verified unstarted, all four old jobs were cancelled and verified terminal with zero elapsed, then exactly one unchanged training66137968 was submitted using qos_llm_prod. Its squeue/sprio priorities agree near268k. New export66138041 follows that job. Original25k initialization,32GPUs,allmodules,Muon,5000updates,1000saveinterval,12h limit and prepared manifest remain unchanged. Baseline0015 and supplemental pilot0018 are completed and will not be rerun.
 
 Replacement evaluation submission66138081 uses the exact command above and evaluator checkout `5ba66e30e1b217a90aa37513891ca87bcfa83d10` (runtime code unchanged). Training66137968 started2026-12-04T05:09:17Z on8nodes/32GPUs, original25k fresh initialization, all LLM/ViT/projector flags true and expected Muon groups. Final quality and850coverage remain pending. CPU comparison report66138177 follows this evaluation.
+
+## Verified completion — inspected2026-12-07
+
+Completed0:0;850 unique predictions/22 groups/zero runtime or scorer errors. 20 capped responses retained. Score SHA256 `52e0c25637bb2c8093ee20712474c8d3f7933385fbfba37d945e4a66f662cea8`.
+
+| Family | Primary metric ×100 |
+|---|---:|
+| common_detection | 58.64 |
+| dense_detection | 13.64 |
+| document_layout | 40.72 |
+| gui_grounding | 63.00 |
+| ocr_localization | 49.89 |
+| pointing | 57.38 |
+| referring | 84.09 |
+
+## New campaign checkpoint curve
+
+Same850 queries/22 groups. Family metrics differ; values ×100. All evaluations completed with zero runtime/scorer errors. These are new fresh-original25k checkpoints, not the historical refinement curve.
+
+| Family | 1000 | 2000 | 3000 | 4000 | 5000 |
+|---|---:|---:|---:|---:|---:|
+| common_detection | 53.37 | 55.50 | 57.24 | 59.61 | 58.64 |
+| dense_detection | 4.38 | 9.06 | 9.68 | 13.37 | 13.64 |
+| document_layout | 23.97 | 32.35 | 35.88 | 41.05 | 40.72 |
+| gui_grounding | 51.00 | 57.00 | 60.00 | 57.00 | 63.00 |
+| ocr_localization | 29.23 | 34.18 | 43.18 | 43.29 | 49.89 |
+| pointing | 50.25 | 50.88 | 53.13 | 61.52 | 57.38 |
+| referring | 74.79 | 81.02 | 83.77 | 82.06 | 84.09 |
+
+Training66137968 completed5000 updates in8h13m49s on32 GPUs. Final100-update mean5.77901s,2821.57 useful sequence tokens/s/GPU, estimated85.85TFLOPS/GPU and27.52% MFU, fill99.53%. Analytic estimates include vision, not hardware counters. Export66138041 PASS:761 finite tensors, all shapes/assets match, DCP metadata SHA bd6c166b29df1a36694c45c7e01518524207af571289eb683815cafe4ab38dde. Comparison report at main run root/comparison.json is COMPLETE.
