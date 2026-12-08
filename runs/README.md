@@ -35,3 +35,5 @@ combining comparisons; no duplicate full inference has been submitted.
 | [0016](0016-native80-findit20-step5000-routine850.md) | native80-findit20-step5000-routine850 | routine850 matched native-number protocol | 66138081 pending export66138041; training66137968 RUNNING32GPUs; old chain cancelled unstarted |
 | [0017](0017-native80-findit20-step1000-routine850.md) | native step1000 | matched early routine850 | Completed66143930:850/850,22groups,0errors; export66143582 PASS;19token caps retained |
 | [0018](0018-native-fullmixture-step100-routine850.md) | full-mixture pilot step100 | matched supplemental routine850 | Completed66136447:850/850,22groups,0errors; supplemental100steps;45token caps |
+
+| [0019](0019-prior-elliot7145-routine850.md) | prior pre-RL Elliot local7145 | exact routine850 requests; model-specific coordinate protocol | Prepared; fresh baseline because111old-full requests differ |
