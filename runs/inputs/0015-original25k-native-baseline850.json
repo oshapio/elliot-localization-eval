@@ -1,0 +1,14 @@
+{
+  "name": "original25k-native-baseline850",
+  "model_path": "/leonardo_scratch/large/userexternal/auselis0/elliot-sft-recovery/models/sft25k/acde5302988caa102c2ec489c84c9712b341dc86",
+  "max_model_len": 16384,
+  "max_num_seqs": 64,
+  "tensor_parallel_size": 1,
+  "gpu_memory_utilization": 0.8,
+  "enforce_eager": false,
+  "coordinate_max": 1000,
+  "repetition_penalty": 1.05,
+  "max_pixels": 4194304,
+  "min_pixels": 65536,
+  "output_format": "native_xyxy_grouped_all_instances_v1"
+}

@@ -1,6 +1,6 @@
 # 0014 — Original25k native-number full-FT pilot: smoke7
 
-Status: SUBMITTED, job **66127525**. Training pilot 66125994 completed 20 updates (Slurm 0:0). Export job 66126647 passed validation: 761 finite tensors, matching shapes and identical tokenizer/processor assets. No evaluation result exists yet. The initial pilot 66125535 failed during precompile before any updates. This evaluation is a compatibility check, not an accuracy claim or the final full-suite evaluation.
+Status: COMPLETED, job **66127525**, Slurm `0:0`, seven predictions and all seven groups scored. Training pilot 66125994 completed 20 updates (Slurm 0:0). Export job 66126647 passed validation: 761 finite tensors, matching shapes and identical tokenizer/processor assets. Four of seven responses decoded to nonempty geometry; all seven primary scores are zero. Three responses did not follow the requested geometry/JSON format. This tiny 20-update repeated-COCO pilot establishes execution/export/scoring compatibility only, and is not evidence of localization quality. The initial pilot 66125535 failed during precompile before any updates. This evaluation is a compatibility check, not an accuracy claim or the final full-suite evaluation.
 
 - Training repository: private `oshapio/jupiter-based-vlm-training`, branch `feat/localization-full-ft-native`, executed revision `5f660f10aae4f1ee035da3ef460bdfffa31bbc48`.
 - Model: original generalist25k initialized afresh, all components trainable, Muon, ordinary numeric coordinate answers. Planned source DCP: `/leonardo_scratch/large/userexternal/auselis0/jupiter-based-vlm-training-smokes/native-fullft-pilot-0005-v002/checkpoints/checkpoint-step-20`.
@@ -36,3 +36,5 @@ sbatch --parsable --account=EUHPC_E07_125 --partition=boost_usr_prod \
 ```
 
 Job IDs, raw predictions, decoded geometry, scores and final validation are pending. Inspect jobs/output before submission; do not duplicate this evaluation.
+
+Artifacts: `predictions.jsonl`, `shard_0.jsonl`, `scores/scores.json` beneath the output directory above. Raw `[[580,492,998,731]]` for a 500×364 image decoded to `[290,179.088,499,266.084]`, confirming the requested 0–1000 to original-pixel scaling. Strict native mode rejected legacy grouped text and box answers to point queries.
