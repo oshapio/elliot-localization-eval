@@ -32,7 +32,8 @@ def _parse_grouped_lines(text):
     return grouped or None
 
 
-def decode(raw, width, height, coordinate_max=1000, target_size=4):
+def decode(raw, width, height, coordinate_max=1000, target_size=4,
+           *, allow_special_tokens=True, allow_grouped_lines=True):
     text = raw.strip()
     while text.startswith("<think>"):
         if "</think>" not in text:
@@ -43,14 +44,21 @@ def decode(raw, width, height, coordinate_max=1000, target_size=4):
     if text.startswith("```") and text.endswith("```"):
         text = text.split("\n", 1)[-1].rsplit("```", 1)[0].strip()
     # Convert spatial tokens only outside JSON string labels.
+    coordinate_pattern = r'"(?:\\.|[^"\\])*"|<(\d+)>'
+    if not allow_special_tokens and any(
+        match.group(1) is not None for match in re.finditer(coordinate_pattern, text)
+    ):
+        return {}
     text = re.sub(
-        r'"(?:\\.|[^"\\])*"|<(\d+)>',
+        coordinate_pattern,
         lambda match: match.group(1) if match.group(1) is not None else match.group(0),
         text,
     )
     try:
         data = json.loads(text)
     except (ValueError, TypeError):
+        if not allow_grouped_lines:
+            return {}
         # A malformed JSON-looking response must not be reinterpreted as the
         # legacy ``label:[[...]]`` text variant.
         if text.startswith(("{", "[")):

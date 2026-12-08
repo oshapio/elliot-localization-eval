@@ -38,6 +38,18 @@ def test_v022_is_rejected_before_inference():
         run.prompt_protocol_for("elliot-v022")
 
 
+@pytest.mark.parametrize("protocol,family", [("box", "common_detection"), ("point", "pointing")])
+def test_native_numeric_prompt_is_explicit_and_gt_independent(protocol, family):
+    sample = record("COCO" if protocol == "box" else "HumanRef", "cup", protocol=protocol, family=family)
+    native = "native_xyxy_grouped_all_instances_v1"
+    prompt = run.prompt_for(sample, "elliot-loc", native)
+    sample["gt"] = {"cup": [[123, 456]] * 7}
+    assert run.prompt_for(sample, "elliot-loc", native) == prompt
+    assert "ordinary integer coordinates from 0 to 1000" in prompt
+    assert "valid JSON object" in prompt
+    assert "ALL" in prompt
+
+
 @pytest.mark.parametrize("gt", [
     {},
     {"car": [[1, 2, 3, 4]]},
