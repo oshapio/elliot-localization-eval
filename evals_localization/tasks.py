@@ -3,6 +3,8 @@ templates are verbatim (typos included). qwen = 0-1000 ints, elliot = 0-1 decima
 import json
 from enum import Enum
 
+import output_formats
+
 
 class TaskType(Enum):
     DETECTION = "detection"
@@ -187,6 +189,9 @@ def build_prompt(task, model, categories=None, expression=None, keypoints=None,
 
 
 MIXED_SPECIAL_XYXY_GROUPED = "mixed_special_xyxy_grouped_all_instances_v2"
+# Families whose wording says nothing about the answer's format, so a spec
+# output format (output_formats.py) can be appended without contradicting it.
+FORMAT_NEUTRAL_FAMILIES = ("elliot-loc",)
 NATIVE_XYXY_GROUPED = "native_xyxy_grouped_all_instances_v1"
 LOCALIZATION_PROTOCOL_ID = "localization-v5-cardinality-neutral-trained-contract"
 
@@ -301,4 +306,12 @@ def build_prompt_for_entry(entry, model, output_format=None):
         grouped = grouped.replace("requested JSON-like structure", "requested valid JSON object")
         return (grouped + "\nUse ordinary integer coordinates from 0 to 1000. "
                 "Each JSON key is a label and its value is a list of coordinate arrays.")
+    if output_formats.is_spec(output_format):
+        if model not in FORMAT_NEUTRAL_FAMILIES:
+            raise ValueError(
+                f"Spec output formats need a format-neutral prompt family "
+                f"{FORMAT_NEUTRAL_FAMILIES}; {model!r} already fixes its answer format")
+        fmt = output_formats.parse_format(output_format)
+        point = entry.get("benchmark_protocol") == "point"
+        return prompt + "\n" + output_formats.instructions(fmt, point)
     raise ValueError(f"Unknown output format: {output_format}")
