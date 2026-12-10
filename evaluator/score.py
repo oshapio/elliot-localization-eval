@@ -96,19 +96,9 @@ def score_group(rows, eval_data, output_dir, scorer):
 
 
 def _standard_score(rows, eval_data, output_dir, scorer, benchmark):
-    """Rows built with their own evaluation metric are scored by it. Otherwise the
-    scorers the benchmark names for the protocol run (benchmarks/, scorers.py);
+    """The scorers the benchmark names for the protocol (benchmarks/, scorers.py);
     a dataset without a benchmark file gets the protocol's default."""
     protocol = rows[0]["benchmark_protocol"]
-    spec = rows[0].get('evaluation') or {}
-    if spec.get('metric') == 'referring_accuracy':
-        return {'Acc@IoU0.5': referring_accuracy(rows)}
-    if spec.get('metric') in ('refspatial_accuracy', 'coco_ap'):
-        from scoring.protocol_metrics import odinw_metrics, refspatial_accuracy
-        if any((r.get('evaluation') or {}).get('metric') != spec['metric'] for r in rows):
-            raise ValueError('Mixed metric definitions within one dataset')
-        return (refspatial_accuracy(rows) if spec['metric'] == 'refspatial_accuracy'
-                else odinw_metrics(rows))
     declared = benchmark.protocol(protocol)
     run = declared.scorers if declared else (
         (scorers.gui_hit_rate,) if protocol == "gui" else (scorers.rex_f1,))
@@ -117,6 +107,18 @@ def _standard_score(rows, eval_data, output_dir, scorer, benchmark):
     for score in run:
         metrics.update(score(rows, ctx))
     return metrics
+
+
+def benchmark_summaries(datasets):
+    """Each benchmark's scores over all its datasets (Benchmark.summary), from the
+    scored datasets ({"<protocol>/<dataset>": result})."""
+    by_benchmark = defaultdict(dict)
+    for key, result in datasets.items():
+        by_benchmark[_benchmark(key.split("/", 1)[1])][key] = result
+    summaries = {}
+    for benchmark, results in by_benchmark.items():
+        summaries.update(benchmark.summary(results))
+    return summaries
 
 
 def main():
@@ -159,8 +161,7 @@ def main():
         "datasets": datasets,
     }
     output = args.output_dir / "scores.json"
-    from scoring.protocol_metrics import suite_summary
-    extra = suite_summary(datasets)
+    extra = benchmark_summaries(datasets)
     if extra:
         summary['benchmark_summary'] = extra
     output.write_text(json.dumps(summary, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
