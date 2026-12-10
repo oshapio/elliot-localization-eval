@@ -28,7 +28,10 @@ flowchart LR
 
 There is one important separation:
 
-- `tasks.py` owns the exact prompt sent to the model;
+- how each kind of question is asked, parsed and scored is in
+  `evals_localization/kinds/`, how each model is asked in `prompts/`, and what
+  each benchmark is in `benchmarks/` (see
+  [where each part lives](evals_localization/README.md#where-each-part-lives));
 - an adapter owns model execution and output parsing;
 - the vendored Rex-Omni code owns the shared metrics.
 
