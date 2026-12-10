@@ -1,4 +1,4 @@
-"""Prompt families and benchmark files: registry, defaults and per-benchmark logic."""
+"""Kinds of question, prompt families and benchmark files: registries, defaults, overrides."""
 
 import sys
 from pathlib import Path
@@ -11,11 +11,12 @@ for path in (EVALUATOR, EVAL_ROOT):
     if str(path) not in sys.path:
         sys.path.insert(0, str(path))
 
+import kinds
 import localization_parsing as P
 import tasks
 from benchmarks import BENCHMARKS, Benchmark, benchmark_for
-from families import FAMILIES
-from task_types import ANSWER, TaskType
+from prompts import FAMILIES
+from task_types import TaskType
 
 
 def row(dataset, categories, protocol="box", task_name=None):
@@ -26,8 +27,10 @@ def row(dataset, categories, protocol="box", task_name=None):
     return entry
 
 
-def test_every_task_type_has_an_answer_shape():
-    assert set(ANSWER) == set(TaskType)
+def test_every_task_type_has_one_kind():
+    assert set(kinds.KINDS) == set(TaskType)
+    for kind in set(kinds.KINDS.values()):
+        assert callable(kind.question) and callable(kind.parse)
 
 
 @pytest.mark.parametrize("name", list(FAMILIES))
@@ -39,6 +42,7 @@ def test_family_files_are_complete(name):
     assert set(family.EVAL_TEMPLATES) <= set(family.TEMPLATES)
     assert callable(family.ocr_items) and callable(family.refspatial)
     assert isinstance(family.FORMAT_NEUTRAL, bool)
+    assert family.parse_answer is None or callable(family.parse_answer)
 
 
 def test_every_suite_benchmark_has_a_file():
@@ -99,3 +103,19 @@ def test_a_benchmark_file_can_override_prompt_and_parse(monkeypatch):
     assert tasks.build_prompt_for_entry(entry, "qwen").startswith("custom: Locate every instance")
     assert P._parse("cat: [0, 0, 1000, 1000]", entry, "elliot", 10, 10) == {
         "custom": {"cat": [[0.0, 0.0, 10.0, 10.0]]}}
+
+
+def test_parsing_follows_the_kind_of_question():
+    raw = "a: [0, 0, 500, 500]\nb: [500, 500, 1000, 1000]"
+    detection = P._parse(raw, row("Dense200", ["a"]), "qwen", 100, 100)
+    referring = P._parse(raw, row("RefCOCOg_val", ["a"]), "qwen", 100, 100)
+    pointing = P._parse("[10, 20] [30, 40]", row("COCO", ["a"], protocol="point"), "qwen", 100, 100)
+    assert detection == {"a": [[0.0, 0.0, 50.0, 50.0]], "b": [[50.0, 50.0, 100.0, 100.0]]}
+    assert referring == {"a": [[0.0, 0.0, 50.0, 50.0]]}
+    assert pointing == {"a": [[1.0, 2.0], [3.0, 4.0]]}
+
+
+def test_a_family_with_its_own_notation_parses_every_kind():
+    raw = "<ref>a</ref><box><0><0><500><500></box>"
+    for entry in (row("Dense200", ["a"]), row("RefCOCOg_val", ["a"])):
+        assert P._parse(raw, entry, "elliot-loc", 100, 100) == {"a": [[0.0, 0.0, 50.0, 50.0]]}

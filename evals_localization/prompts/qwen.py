@@ -1,21 +1,22 @@
-"""Elliot models, asked like a general VLM: decimal coordinates 0-1.
+"""Qwen (Qwen3.5-VL): integer coordinates 0-1000, its trained JSON grounding format."""
+import json
 
-Elliot was never fine-tuned on a grounding format, so its wording states the
-format explicitly. See elliot_loc.py for the wording of the localization-trained
-Elliot checkpoints."""
 from task_types import TaskType
 
-from ._shared import plain_ocr_items
-
-NAME = "elliot"
-COORD = {"style": "decimal_0_1", "scale": 1.0, "range_text": "decimal values from 0 to 1"}
+NAME = "qwen"
+COORD = {"style": "int_0_1000", "scale": 1000.0, "range_text": "integers from 0 to 1000"}
 FORMAT_NEUTRAL = False
 
+# validated referring recipe: grounding-comparison "short" (100% parse; used in full runs)
 _REFER = 'Locate "{expression}". Return only [x1, y1, x2, y2] with coordinates in {range_text}.'
 
 TEMPLATES = {
-    TaskType.DETECTION: ("Detect every instance of the following categories: {categories}. Output one line "
-                         "per instance in the format label: [x1, y1, x2, y2], with coordinates as {range_text}."),
+    # Qwen's TRAINED grounding format. Measured on 25 COCO samples (2026-07-31): 164/165
+    # boxes carry a label vs 0/160 with the line format, same box count and same
+    # localization quality (mean best-IoU 0.632 vs 0.644); coords stay 0-1000
+    # (IoU 0.63 vs 0.03 for resized-pixel).
+    TaskType.DETECTION: ('Locate every instance of the following categories: {categories}. Output the '
+                         'coordinates in JSON format, with "bbox_2d" and "label" for each instance.'),
     TaskType.REFERRING: _REFER,
     TaskType.POINTING: ("Point to each {categories}. Output one [x, y] point per instance, "
                         "with coordinates as {range_text}."),
@@ -37,8 +38,18 @@ TEMPLATES = {
 }
 EVAL_TEMPLATES = {}
 
-ocr_items = plain_ocr_items
+
+def ocr_items(texts):
+    items = json.dumps(texts, ensure_ascii=False)
+    return (f"Locate every instance of these text items: {items}. "
+            'Return a JSON list with bbox_2d and label for each box. '
+            'Use coordinates from 0 to 1000 and the exact text as label.')
 
 
 def refspatial(question):
-    return question
+    return (question + '\nOutput the point coordinates in JSON format, with '
+            '"point_2d" and "label". Use integers from 0 to 1000.')
+
+
+# Answers are parsed by the kind of question (kinds/).
+parse_answer = None

@@ -43,3 +43,7 @@ def ocr_items(texts):
 
 def refspatial(question):
     return question
+
+
+# Answers are parsed by the kind of question (kinds/).
+parse_answer = None

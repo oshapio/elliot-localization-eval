@@ -1,6 +1,9 @@
 """Shared localization prompts and parsers; no model loading or runtime patches."""
 
 import re
+
+import kinds
+import prompts
 import tasks as T
 from benchmarks import benchmark_for
 
@@ -100,9 +103,24 @@ def extract_points(text, scale, w, h):
     return pts
 
 
-# tasks whose answer is ONE box: keep the validated single-box recipe (extra boxes would
-# only cost precision -- referring/GUI ask for a single region)
-_SINGLE_BOX = (T.TaskType.REFERRING, T.TaskType.GUI_DETECTION)
+def labeled_boxes(raw, label, scale, w, h):
+    """Every box in the answer, under its own label or else the question's."""
+    preds = {}
+    for lab, vals in extract_labeled_boxes(raw):
+        preds.setdefault(lab or label, []).append(normalize_box(vals, scale, w, h))
+    return preds
+
+
+def first_box(raw, label, scale, w, h):
+    """The first box in the answer, under the question's label."""
+    vals = extract_numbers(raw)
+    return {label: [normalize_box(vals, scale, w, h)]} if vals else {}
+
+
+def labeled_points(raw, label, scale, w, h):
+    """Every [x, y] point in the answer, under the question's label."""
+    pts = extract_points(raw, scale, w, h)
+    return {label: pts} if pts else {}
 
 
 def _parse(raw, entry, family, w, h, coordinate_size=None):
@@ -115,24 +133,13 @@ def _parse(raw, entry, family, w, h, coordinate_size=None):
 
 
 def _standard_parse(raw, entry, family, w, h, coordinate_size, keep_all_boxes):
-    """Boxes the model left unlabeled fall back to the sample's first category
-    (elliot never labels; qwen labels via its JSON format)."""
+    """A family that answers in its own notation parses it (prompts/); otherwise
+    the kind of question does (kinds/). Boxes the model left unlabeled fall back to
+    the sample's first category (elliot never labels; qwen labels via its JSON format)."""
     task = _task_for(entry, family)
     label = entry["categories"][0] if isinstance(entry["categories"], list) else str(entry["categories"])
     scale = coordinate_size if coordinate_size is not None else T.COORD[family]["scale"]
-    if family == "elliot-loc":
-        preds = {}
-        for reference, boxes in extract_spatial_boxes(raw):
-            preds.setdefault(reference, []).extend(
-                normalize_box(box, scale, w, h) for box in boxes)
-        return preds
-    if T.answer_shape(task) == "points":
-        pts = extract_points(raw, scale, w, h)
-        return {label: pts} if pts else {}
-    if task in _SINGLE_BOX and not (keep_all_boxes and entry.get("benchmark_protocol") == "box"):
-        vals = extract_numbers(raw)
-        return {label: [normalize_box(vals, scale, w, h)]} if vals else {}
-    preds = {}                                   # detection/OCR: every instance the model listed
-    for lab, vals in extract_labeled_boxes(raw):
-        preds.setdefault(lab or label, []).append(normalize_box(vals, scale, w, h))
-    return preds
+    family_parser = prompts.FAMILIES[family].parse_answer
+    if family_parser is not None:
+        return family_parser(raw, scale, w, h)
+    return kinds.kind_for(task).parse(raw, entry, task, label, scale, w, h, keep_all_boxes)

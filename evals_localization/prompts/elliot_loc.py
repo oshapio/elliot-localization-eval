@@ -58,3 +58,14 @@ def with_output_format(entry, prompt, output_format):
     grouped = grouped.replace("requested JSON-like structure", "requested valid JSON object")
     return (grouped + "\nUse ordinary integer coordinates from 0 to 1000. "
             "Each JSON key is a label and its value is a list of coordinate arrays.")
+
+
+def parse_answer(raw, scale, w, h):
+    """Spatial-token answers, <ref>label</ref><box><x1><y1><x2><y2></box>..., for
+    every kind of question: {label: [box, ...]} in pixels."""
+    import localization_parsing as P
+    preds = {}
+    for reference, boxes in P.extract_spatial_boxes(raw):
+        preds.setdefault(reference, []).extend(
+            P.normalize_box(box, scale, w, h) for box in boxes)
+    return preds

@@ -2,19 +2,22 @@
 
 Three things decide it, each in its own place:
 
-    task_types.py   the kind of question (detection, referring, pointing, ...)
-    families/       how a model is asked each kind of question: one file per
-                    prompt family, with its wording and coordinate convention
-    benchmarks/     one file per benchmark: its task type, scoring, and any
-                    wording of its own
+    kinds/          how each kind of question (detection, referring, pointing,
+                    OCR, GUI, ...) is asked, parsed and scored: one file each
+    prompts/        how each model is asked: one file per prompt family, with its
+                    wording for every task type and its coordinate convention
+    benchmarks/     what each benchmark is: one file each, with its task type,
+                    scoring, and anything it does differently
 
 This module only puts them together and appends the output format.
 """
+import kinds
 import output_formats
+import prompts
 from benchmarks import BENCHMARKS, benchmark_for
-from families import FAMILIES
-from families.elliot_loc import MIXED_SPECIAL_XYXY_GROUPED, NATIVE_XYXY_GROUPED
-from task_types import ANSWER, EXPRESSION_TASKS, TaskType
+from prompts import FAMILIES
+from prompts.elliot_loc import MIXED_SPECIAL_XYXY_GROUPED, NATIVE_XYXY_GROUPED
+from task_types import TaskType
 
 COORD = {name: family.COORD for name, family in FAMILIES.items()}
 MODEL_FAMILIES = tuple(FAMILIES)
@@ -56,50 +59,21 @@ def task_for_model_entry(entry, model):
     return task
 
 
-def answer_shape(task):
-    """"boxes", "points", ... for a task type (task_types.ANSWER)."""
-    return ANSWER[task]
-
-
 def build_prompt(task, model, categories=None, expression=None, keypoints=None,
                  visual_prompt=None, eval_protocol=False):
-    """A family's wording for one task type, filled in."""
-    family = FAMILIES[model]
-    if task not in family.TEMPLATES:
-        raise KeyError(model)
-    template = family.TEMPLATES[task]
-    if eval_protocol:
-        template = family.EVAL_TEMPLATES.get(task, template)
-    cats = ", ".join(categories) if isinstance(categories, (list, tuple)) else categories
-    values = {
-        "categories": cats,
-        "expression": expression if expression is not None else cats,
-        "range_text": family.COORD["range_text"],
-        "keypoints": ", ".join(keypoints) if keypoints else None,
-        "visual_prompt": visual_prompt,
-    }
-    needed = {k: v for k, v in values.items() if "{" + k + "}" in template}
-    missing = [k for k, v in needed.items() if v is None]
-    if missing:
-        raise ValueError(f"{task.value}/{model}: missing template values {missing}")
-    return template.format(**needed)
+    """A family's wording for one task type, filled in (prompts.fill)."""
+    return prompts.fill(task, model, categories=categories, expression=expression,
+                        keypoints=keypoints, visual_prompt=visual_prompt,
+                        eval_protocol=eval_protocol)
 
 
-def _family_prompt(entry, model, categories):
-    """The family's wording for the row's kind of question."""
-    family = FAMILIES[model]
-    # These are supplied-transcription localization queries, not generic OCR
-    # spotting prompts; each family words them itself.
+def _standard_question(entry, model, categories):
+    """The question in the family's wording, built by the row's kind of question."""
+    # Supplied-transcription OCR rows are asked as text items whatever their task.
     if entry.get("benchmark_family") == "ocr_localization":
-        return family.ocr_items(categories)
+        return kinds.ocr.text_items_question(model, categories)
     task = task_for_model_entry(entry, model)
-    kwargs = ({"expression": categories[0]} if task in EXPRESSION_TASKS
-              else {"categories": categories})
-    if task is TaskType.KEYPOINT:
-        kwargs["keypoints"] = entry.get("keypoint_names")
-    if task is TaskType.VISUAL_PROMPTING:
-        kwargs["visual_prompt"] = entry.get("visual_prompt")
-    return build_prompt(task, model, eval_protocol=True, **kwargs)
+    return kinds.kind_for(task).question(entry, model, categories, task)
 
 
 def _base_prompt_for_entry(entry, model):
@@ -114,7 +88,7 @@ def _base_prompt_for_entry(entry, model):
         return FAMILIES[model].refspatial(spec["question"].strip())
 
     benchmark = benchmark_for(entry.get("dataset_name"))
-    return benchmark.prompt(entry, model, lambda: _family_prompt(entry, model, categories))
+    return benchmark.prompt(entry, model, lambda: _standard_question(entry, model, categories))
 
 
 def build_prompt_for_entry(entry, model, output_format=None):

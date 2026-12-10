@@ -5,10 +5,23 @@ import argparse
 import contextlib
 import io
 import json
+import sys
 from collections import defaultdict
 from pathlib import Path
 
 from scoring import rex as common
+
+EVAL_ROOT = Path(__file__).resolve().parents[1] / "evals_localization"
+if str(EVAL_ROOT) not in sys.path:
+    sys.path.insert(0, str(EVAL_ROOT))
+
+from benchmarks import benchmark_for  # noqa: E402  (needs EVAL_ROOT on the path)
+from kinds import gui, referring  # noqa: E402
+
+# Scorers that belong to one kind of question live with it (kinds/).
+gui_point = gui.click
+gui_accuracy = gui.accuracy
+referring_accuracy = referring.accuracy
 
 
 def parse_args():
@@ -27,44 +40,8 @@ def write_jsonl(path, rows):
             handle.write(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n")
 
 
-def gui_point(target):
-    """Convert a predicted point or box to one click point."""
-    if len(target) == 2:
-        return target
-    if len(target) == 4:
-        return [(target[0] + target[2]) / 2, (target[1] + target[3]) / 2]
-    raise ValueError(f"Unsupported GUI target with {len(target)} coordinates")
-
-
-def gui_accuracy(rows):
-    """Measure whether any predicted center falls inside the target UI box."""
-    correct = 0
-    by_type = defaultdict(lambda: [0, 0])
-    by_source = defaultdict(lambda: [0, 0])
-    for row in rows:
-        gt_box = next(iter(row["gt"].values()))[0]
-        x1, y1, x2, y2 = gt_box
-        targets = [target for values in row["predictions"].values() for target in values]
-        hit = any(x1 <= gui_point(target)[0] <= x2 and y1 <= gui_point(target)[1] <= y2
-                  for target in targets)
-        correct += hit
-        data_type = row.get("data_type", "unknown") or "unknown"
-        data_source = row.get("data_source", "unknown") or "unknown"
-        by_type[data_type][0] += hit
-        by_type[data_type][1] += 1
-        by_source[data_source][0] += hit
-        by_source[data_source][1] += 1
-    return {
-        "accuracy": correct / len(rows),
-        "n": len(rows),
-        "by_type": {key: value[0] / value[1] for key, value in sorted(by_type.items())},
-        "by_source": {key: value[0] / value[1] for key, value in sorted(by_source.items())},
-    }
-
-
 def _benchmark(dataset):
     """The dataset's benchmark definition (evals_localization/benchmarks/)."""
-    from benchmarks import benchmark_for
     return benchmark_for(dataset)
 
 
@@ -87,27 +64,6 @@ def primary_metric(protocol, metrics):
     if protocol == "point":
         return metrics["F1@0.5"]
     return metrics["F1@mean"]
-
-
-def referring_accuracy(rows):
-    """First predicted box accuracy at IoU >= 0.5 for single-target referring."""
-    correct = 0
-    for row in rows:
-        targets = [box for boxes in row['gt'].values() for box in boxes]
-        if len(targets) != 1:
-            raise ValueError('Referring accuracy requires exactly one ground-truth box')
-        predictions = [box for boxes in row['predictions'].values() for box in boxes]
-        if not predictions or row['status'] == 'error':
-            continue
-        a, b = predictions[0], targets[0]
-        # A point is not a box: keep this query in the denominator as a miss.
-        # Do not skip to a later prediction, since this metric uses the first.
-        if len(a) != 4:
-            continue
-        intersection = max(0, min(a[2], b[2])-max(a[0], b[0])) * max(0, min(a[3], b[3])-max(a[1], b[1]))
-        union = max(0, a[2]-a[0])*max(0, a[3]-a[1]) + max(0, b[2]-b[0])*max(0, b[3]-b[1]) - intersection
-        correct += union > 0 and intersection / union >= 0.5
-    return correct / len(rows)
 
 
 def diagnostics(rows):
@@ -136,6 +92,10 @@ def score_group(rows, eval_data, output_dir, scorer):
 
 
 def _standard_score(rows, eval_data, output_dir, scorer, benchmark):
+    """GUI rows by the GUI kind's accuracy; box and point rows by the vendored
+    Rex-Omni scorer (or official COCO/LVIS AP), plus the referring kind's accuracy
+    where the benchmark asks for it; rows built with their own evaluation metric
+    by that metric."""
     protocol = rows[0]["benchmark_protocol"]
     dataset = rows[0]["benchmark_dataset"]
     spec = rows[0].get('evaluation') or {}

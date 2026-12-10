@@ -30,7 +30,8 @@ def prompt_sources(root):
     """Every file that decides prompt text, in a fixed order."""
     loc = root / "evals_localization"
     return ([loc / "tasks.py", loc / "task_types.py", loc / "output_formats.py"]
-            + sorted((loc / "families").glob("*.py"))
+            + sorted((loc / "prompts").glob("*.py"))
+            + sorted((loc / "kinds").glob("*.py"))
             + sorted((loc / "benchmarks").glob("*.py")))
 
 
@@ -90,7 +91,7 @@ def main():
         "- Rows missing `ALL matching instances`: **0**",
         "- Forbidden legacy singleton wording: **0**",
         f"- Manifest SHA256: `{digest(args.manifest)}`",
-        f"- Prompt sources SHA256 (tasks.py, task_types.py, output_formats.py, families/, benchmarks/): `{digest(*sources)}`", "",
+        f"- Prompt sources SHA256 (tasks.py, task_types.py, output_formats.py, prompts/, kinds/, benchmarks/): `{digest(*sources)}`", "",
         "The evaluator receives only task metadata when constructing prompts; answer annotations are not in its allowed prompt-input field set.", "",
         "## Coverage", "",
         "| Family | Protocol | Rows |", "|---|---:|---:|",

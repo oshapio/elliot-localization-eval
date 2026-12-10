@@ -20,13 +20,13 @@ class Benchmark:
     official_gt = None
 
     def prompt(self, entry, family, standard):
-        """The question sent for one row. standard() is the family's wording for the
-        row's task type (families/<family>.py)."""
+        """The question sent for one row. standard() builds it the shared way: by the
+        row's kind of question (kinds/), in the family's wording (prompts/)."""
         return standard()
 
     def parse(self, raw, entry, family, standard):
         """The model's answer as {label: [box or point, ...]} in pixels. standard()
-        is the shared parser (localization_parsing.py)."""
+        parses it the shared way, by the row's kind of question (kinds/)."""
         return standard()
 
     def score(self, rows, standard):
