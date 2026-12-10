@@ -4,9 +4,18 @@ import math
 import numpy as np
 from pycocotools import mask as mu
 
-from scoring.protocol_metrics import odinw_metrics, refspatial_accuracy, suite_summary
+from benchmarks import benchmark_for
+from scorers import fixed_confidence_ap, mask_hit_accuracy
 from run import prompt_for, prediction_record, error_record
-from score import primary_metric, referring_accuracy
+from score import benchmark_summaries, primary_metric, referring_accuracy
+
+
+def refspatial_accuracy(rows):
+    return mask_hit_accuracy(rows, None)
+
+
+def odinw_metrics(rows):
+    return fixed_confidence_ap(rows, None)
 
 
 def test_refspatial_averages_points_then_queries():
@@ -40,7 +49,8 @@ def test_new_prompt_tasks_and_metric_selection():
     assert 'fish, shark' in prompt_for(r,'qwen')
     r.update(dataset_name='RefCOCO+_testA',task_name='referring',categories=['left person'])
     assert 'left person' in prompt_for(r,'rex-omni')
-    r.update(benchmark_protocol='point',evaluation={'metric':'refspatial_accuracy','question':'Point to the empty area.'})
+    r.update(dataset_name='RefSpatialBench_Location',benchmark_protocol='point',
+             evaluation={'metric':'refspatial_accuracy','question':'Point to the empty area.'})
     assert prompt_for(r,'elliot-loc') == 'Point to the empty area.'
     assert 'point_2d' in prompt_for(r,'qwen')
     assert primary_metric('point',{'accuracy':.4}) == .4
@@ -64,6 +74,27 @@ def test_refspatial_suite_weights_questions_not_splits():
     ds={}
     for name,n,acc in [('Location',100,1),('Placement',100,0),('Unseen',50,1)]:
         ds['point/RefSpatialBench_'+name]={'metrics':{'accuracy':acc},'diagnostics':{'samples':n}}
-    assert suite_summary(ds)['RefSpatialBench']['score'] == .6
+    assert benchmark_summaries(ds)['RefSpatialBench']['score'] == .6
     del ds['point/RefSpatialBench_Unseen']
-    assert suite_summary(ds) == {}
+    assert benchmark_summaries(ds) == {}
+
+
+def test_odinw13_suite_is_the_plain_mean_of_all_13():
+    names = benchmark_for('ODinW13_Aquarium').names
+    ds = {'box/'+name: {'metrics':{'mAP':i/10}} for i, name in enumerate(names)}
+    ds['box/COCO'] = {'metrics':{'F1@0.5':1}}
+    summary = benchmark_summaries(ds)
+    assert list(summary) == ['ODinW13']
+    assert math.isclose(summary['ODinW13']['score'], sum(range(13))/130)
+    assert summary['ODinW13']['datasets'] == 13
+    del ds['box/ODinW13_pothole']
+    assert benchmark_summaries(ds) == {}
+
+
+def test_scoring_follows_the_benchmark_not_the_row():
+    # The row's evaluation field carries data only (question, ground-truth file);
+    # which scorer runs is the benchmark's Protocol.
+    from scorers import accuracy_at_iou05
+    assert benchmark_for('ODinW13_pothole').box.scorers == (fixed_confidence_ap,)
+    assert benchmark_for('RefSpatialBench_Unseen').point.scorers == (mask_hit_accuracy,)
+    assert benchmark_for('RefCOCO+_val').box.scorers == (accuracy_at_iou05,)
