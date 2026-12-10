@@ -35,7 +35,7 @@ Three questions, three folders:
 kinds/               one file per kind of question: question(), parse(), and its scorer
   detection.py       every instance of the categories · all labelled boxes · Rex F1
   referring.py       one expression · first box · Rex F1 + Acc@IoU0.5 (accuracy())
-  referring_all.py   one expression, several targets · every box · Rex F1
+  referring_people.py   one description, every matching person · every box · Rex F1
   pointing.py        one category per question · points · Rex pointing F1
   ocr.py             supplied text items · boxes labelled by text · Rex F1
   gui.py             one screen element · point or box centre · hit rate (accuracy())
@@ -51,7 +51,7 @@ benchmarks/          one file per benchmark
                      what the Protocol names
   coco.py            box = Protocol(detection, official_ap("coco/instances_val2017.json"))
                      point = Protocol(pointing, rex_f1)
-  humanref.py        box = Protocol(referring_all, rex_f1)
+  humanref.py        box = Protocol(referring_people, rex_f1)
   ...
 scorers.py           rex_f1, official_ap(gt), accuracy_at_iou05, gui_hit_rate
 task_types.py        the task types (detection, referring, pointing, ...)

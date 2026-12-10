@@ -10,7 +10,7 @@ from enum import Enum
 class TaskType(Enum):
     DETECTION = "detection"
     REFERRING = "referring"
-    REFERRING_ALL = "referring_all"
+    REFERRING_PEOPLE = "referring_people"   # every matching person (HumanRef)
     POINTING = "pointing"
     VISUAL_PROMPTING = "visual_prompting"
     KEYPOINT = "keypoint"

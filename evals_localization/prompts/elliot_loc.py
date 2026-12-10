@@ -13,7 +13,7 @@ TEMPLATES = {
     TaskType.DETECTION: ("Locate every {categories} in the image. Output a separate tight box "
                          "for each matching instance; do not merge instances."),
     TaskType.REFERRING: "Locate every region matching the description: {expression}.",
-    TaskType.REFERRING_ALL: "Locate every region matching the description: {expression}.",
+    TaskType.REFERRING_PEOPLE: "Locate every region matching the description: {expression}.",
     TaskType.POINTING: "Point to all targets matching the description: {categories}.",
     TaskType.GUI_DETECTION: "Locate every region matching the description: {expression}.",
 }

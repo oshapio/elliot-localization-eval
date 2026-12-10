@@ -2,7 +2,7 @@
 
 Asked:   the family's referring wording, with the row's expression.
 Answer:  the first box only, since one region is asked for. Descriptions that
-         can match several targets are their own kind (kinds/referring_all.py).
+         can match several people are their own kind (kinds/referring_people.py).
 Scored:  Rex-Omni F1 over IoU 0.50:0.95 (evaluator/score.py); benchmarks with
          one target per question also report accuracy() below (Acc@IoU0.5).
 """
