@@ -1,11 +1,11 @@
-"""RefCOCOg (umd splits): one expression, one target box. Also scored by the
-accuracy of the first box at IoU 0.5."""
-from task_types import TaskType
+"""RefCOCOg (umd splits; Rex-Omni box_eval and point_eval): one expression, one target."""
+from kinds import pointing, referring
+from scorers import accuracy_at_iou05, rex_f1
 
-from .base import Benchmark
+from .base import Benchmark, Protocol
 
 
 class RefCOCOg(Benchmark):
     names = ("RefCOCOg", "RefCOCOg_val", "RefCOCOg_test")
-    task = TaskType.REFERRING
-    extra_metrics = ("Acc@IoU0.5",)
+    box = Protocol(referring, rex_f1, accuracy_at_iou05)
+    point = Protocol(pointing, rex_f1)

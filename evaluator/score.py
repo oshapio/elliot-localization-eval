@@ -2,12 +2,11 @@
 """Score the cross-domain benchmark without mixing incompatible protocols."""
 
 import argparse
-import contextlib
-import io
 import json
 import sys
 from collections import defaultdict
 from pathlib import Path
+from types import SimpleNamespace
 
 from scoring import rex as common
 
@@ -15,7 +14,8 @@ EVAL_ROOT = Path(__file__).resolve().parents[1] / "evals_localization"
 if str(EVAL_ROOT) not in sys.path:
     sys.path.insert(0, str(EVAL_ROOT))
 
-from benchmarks import benchmark_for  # noqa: E402  (needs EVAL_ROOT on the path)
+import scorers  # noqa: E402  (needs EVAL_ROOT on the path)
+from benchmarks import benchmark_for  # noqa: E402
 from kinds import gui, referring  # noqa: E402
 
 # Scorers that belong to one kind of question live with it (kinds/).
@@ -46,9 +46,13 @@ def _benchmark(dataset):
 
 
 def official_gt(eval_data, dataset):
-    """Resolve official COCO/LVIS ground truth for FastEvaluate."""
-    relative = _benchmark(dataset).official_gt
-    return eval_data / relative if relative else None
+    """Resolve official COCO/LVIS ground truth for FastEvaluate: the file of the
+    official_ap scorer the benchmark names for its boxes."""
+    box = _benchmark(dataset).box
+    for scorer in (box.scorers if box else ()):
+        if isinstance(scorer, scorers.official_ap):
+            return scorer.path(eval_data)
+    return None
 
 
 def primary_metric(protocol, metrics):
@@ -92,12 +96,10 @@ def score_group(rows, eval_data, output_dir, scorer):
 
 
 def _standard_score(rows, eval_data, output_dir, scorer, benchmark):
-    """GUI rows by the GUI kind's accuracy; box and point rows by the vendored
-    Rex-Omni scorer (or official COCO/LVIS AP), plus the referring kind's accuracy
-    where the benchmark asks for it; rows built with their own evaluation metric
-    by that metric."""
+    """Rows built with their own evaluation metric are scored by it. Otherwise the
+    scorers the benchmark names for the protocol run (benchmarks/, scorers.py);
+    a dataset without a benchmark file gets the protocol's default."""
     protocol = rows[0]["benchmark_protocol"]
-    dataset = rows[0]["benchmark_dataset"]
     spec = rows[0].get('evaluation') or {}
     if spec.get('metric') == 'referring_accuracy':
         return {'Acc@IoU0.5': referring_accuracy(rows)}
@@ -107,15 +109,13 @@ def _standard_score(rows, eval_data, output_dir, scorer, benchmark):
             raise ValueError('Mixed metric definitions within one dataset')
         return (refspatial_accuracy(rows) if spec['metric'] == 'refspatial_accuracy'
                 else odinw_metrics(rows))
-    if protocol == "gui":
-        return gui_accuracy(rows)
-    path = output_dir / f"{protocol}__{dataset}.answer.jsonl"
-    write_jsonl(path, rows)
-    gt_path = official_gt(eval_data, dataset) if protocol == "box" else None
-    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-        metrics = scorer.score(path, coco_gt=gt_path)
-    if protocol == 'box' and "Acc@IoU0.5" in benchmark.extra_metrics:
-        metrics['Acc@IoU0.5'] = referring_accuracy(rows)
+    declared = benchmark.protocol(protocol)
+    run = declared.scorers if declared else (
+        (scorers.gui_hit_rate,) if protocol == "gui" else (scorers.rex_f1,))
+    ctx = SimpleNamespace(eval_data=eval_data, output_dir=output_dir, scorer=scorer)
+    metrics = {}
+    for score in run:
+        metrics.update(score(rows, ctx))
     return metrics
 
 

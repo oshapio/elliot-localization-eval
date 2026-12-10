@@ -11,10 +11,10 @@ Three things decide it, each in its own place:
 
 This module only puts them together and appends the output format.
 """
+import benchmarks
 import kinds
 import output_formats
 import prompts
-from benchmarks import BENCHMARKS, benchmark_for
 from prompts import FAMILIES
 from prompts.elliot_loc import MIXED_SPECIAL_XYXY_GROUPED, NATIVE_XYXY_GROUPED
 from task_types import TaskType
@@ -27,9 +27,14 @@ FORMAT_NEUTRAL_FAMILIES = tuple(name for name, family in FAMILIES.items()
                                 if family.FORMAT_NEUTRAL)
 LOCALIZATION_PROTOCOL_ID = "localization-v5-cardinality-neutral-trained-contract"
 
-# dataset -> task, from benchmarks/: unknown names raise, no silent detection fallback
-DATASET_TASKS = {name: benchmark.task for name, benchmark in BENCHMARKS.items()
-                 if benchmark.task}
+
+def _dataset_task(dataset):
+    """The task type a benchmark gives rows that do not say theirs (benchmarks/);
+    unknown names raise, no silent detection fallback."""
+    benchmark = benchmarks.BENCHMARKS.get(dataset)
+    if benchmark is None or benchmark.task is None:
+        raise KeyError(dataset)
+    return benchmark.task
 
 
 def task_for_entry(entry):
@@ -44,7 +49,7 @@ def task_for_entry(entry):
         return TaskType.KEYPOINT
     if "visual_prompt" in entry:
         return TaskType.VISUAL_PROMPTING
-    return DATASET_TASKS[entry["dataset_name"]]
+    return _dataset_task(entry["dataset_name"])
 
 
 def task_for_model_entry(entry, model):
@@ -67,13 +72,21 @@ def build_prompt(task, model, categories=None, expression=None, keypoints=None,
                         eval_protocol=eval_protocol)
 
 
+def kind_of(entry, task):
+    """The row's kind of question: the one its benchmark names for the row's
+    protocol, else the one its task type belongs to (kinds/)."""
+    benchmark = benchmarks.benchmark_for(entry.get("dataset_name"))
+    declared = benchmark.protocol(entry.get("benchmark_protocol"))
+    return declared.kind if declared else kinds.kind_for(task)
+
+
 def _standard_question(entry, model, categories):
     """The question in the family's wording, built by the row's kind of question."""
-    # Supplied-transcription OCR rows are asked as text items whatever their task.
+    # Supplied-transcription OCR rows are asked as text items (kinds/ocr.py).
     if entry.get("benchmark_family") == "ocr_localization":
         return kinds.ocr.text_items_question(model, categories)
     task = task_for_model_entry(entry, model)
-    return kinds.kind_for(task).question(entry, model, categories, task)
+    return kind_of(entry, task).question(entry, model, categories, task)
 
 
 def _base_prompt_for_entry(entry, model):
@@ -87,7 +100,7 @@ def _base_prompt_for_entry(entry, model):
     if spec.get("metric") == "refspatial_accuracy":
         return FAMILIES[model].refspatial(spec["question"].strip())
 
-    benchmark = benchmark_for(entry.get("dataset_name"))
+    benchmark = benchmarks.benchmark_for(entry.get("dataset_name"))
     return benchmark.prompt(entry, model, lambda: _standard_question(entry, model, categories))
 
 

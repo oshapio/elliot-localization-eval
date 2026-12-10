@@ -1,9 +1,10 @@
 """AP-10K animal keypoints. Not in the fixed suite."""
-from task_types import TaskType
+from kinds import keypoint
+from scorers import rex_f1
 
-from .base import Benchmark
+from .base import Benchmark, Protocol
 
 
 class AP10K(Benchmark):
     names = ("ap10k",)
-    task = TaskType.KEYPOINT
+    box = Protocol(keypoint, rex_f1)

@@ -29,7 +29,7 @@ Three questions, three folders:
 |---|---|---|
 | How does this kind of question work: how it is asked, how the answer is read, how it is scored? | `kinds/` | `kinds/referring.py` |
 | How is this model asked, and in what coordinates? | `prompts/` | `prompts/qwen.py` |
-| What is this benchmark, and what does it do differently? | `benchmarks/` | `benchmarks/humanref.py` |
+| What is this benchmark: which kind of question and which scorer for its boxes, points or clicks, and what does it do differently? | `benchmarks/` | `benchmarks/humanref.py` |
 
 ```
 kinds/               one file per kind of question: question(), parse(), and its scorer
@@ -46,16 +46,19 @@ prompts/             one file per prompt family: wording per task type, coordina
   elliot_loc.py      localization-trained Elliot checkpoints: neutral wording, output
                      formats, and its spatial-token answers
 benchmarks/          one file per benchmark
-  base.py            what every benchmark has; prompt(), parse(), score() default
-                     to the shared behaviour
-  coco.py            COCO: detection, official COCO AP
-  humanref.py        HumanRef: keeps all boxes, its own Rex-Omni/Qwen wording
+  base.py            Benchmark and Protocol; prompt(), parse(), score() default to
+                     what the Protocol names
+  coco.py            box = Protocol(detection, official_ap("coco/instances_val2017.json"))
+                     point = Protocol(pointing, rex_f1)
+  humanref.py        box = Protocol(referring, rex_f1), keeps all boxes, own wording
   ...
+scorers.py           rex_f1, official_ap(gt), accuracy_at_iou05, gui_hit_rate
 task_types.py        the task types (detection, referring, pointing, ...)
 tasks.py             puts kind, prompt family, benchmark and output format together
 output_formats.py    composable output formats (box=..., coords=..., layout=..., tokens=...)
 localization_parsing.py   reading numbers, boxes and points out of answer text
-../evaluator/score.py     routes each benchmark group to its scorer
+../evaluator/score.py     runs the scorers a benchmark names; rows with their own
+                          evaluation metric use it
 ```
 
 The wording comes from the prompt family, for each task type; a benchmark only
@@ -73,9 +76,10 @@ which needs no new wording.
 `task_types.py`, and the wording in each family that supports it.
 
 **A new benchmark**: add `benchmarks/<name>.py` with a `Benchmark` class giving
-its dataset names, task type and scorer. Where it differs from its kind, it
-overrides `prompt()`, `parse()` or `score()` in the same file; each receives
-`standard`, the shared behaviour, to call or replace.
+its dataset names and, for its boxes, points or GUI clicks, a
+`Protocol(kind, scorer, ...)`. Where it does something of its own, it overrides
+`prompt()`, `parse()` or `score()` in the same file; each receives `standard`,
+what its Protocol gives, to call or replace.
 
 ## Provenance check (2026-07-30)
 

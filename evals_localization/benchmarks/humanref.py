@@ -1,9 +1,11 @@
-"""HumanRef (Rex-Omni box_eval): one expression can match several people, so every
-box counts, and Rex-Omni and Qwen are asked for all matching people in the wording
-of the completed baseline evaluations."""
-from task_types import TaskType
+"""HumanRef (Rex-Omni box_eval and point_eval): one expression can match several
+people, so every box counts, and Rex-Omni and Qwen are asked for all matching
+people in the wording of the completed baseline evaluations."""
+from kinds import pointing, referring
+from scorers import rex_f1
 
-from .base import Benchmark
+from .base import Benchmark, Protocol
+
 
 WORDING = {
     "rex-omni": ('Detect all people matching "{expression}". Output a separate '
@@ -16,7 +18,8 @@ WORDING = {
 
 class HumanRef(Benchmark):
     names = ("HumanRef",)
-    task = TaskType.REFERRING
+    box = Protocol(referring, rex_f1)
+    point = Protocol(pointing, rex_f1)
     keep_all_boxes = True
 
     def prompt(self, entry, family, standard):

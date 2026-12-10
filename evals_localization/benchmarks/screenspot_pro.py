@@ -1,12 +1,12 @@
-"""ScreenSpot-Pro GUI grounding: a click on the described element counts when it
-lands inside the element's box. The legacy runner scores it with ScreenSpot-Pro's
-own scorer (vendored sspro_metric)."""
-from task_types import TaskType
+"""ScreenSpot-Pro GUI grounding. The legacy runner (eval.py) scores it with
+ScreenSpot-Pro's own vendored scorer."""
+from kinds import gui
+from scorers import gui_hit_rate
 
-from .base import Benchmark
+from .base import Benchmark, Protocol
 
 
 class ScreenSpotPro(Benchmark):
     names = ("sspro",)
-    task = TaskType.GUI_POINTING
-    box_scorer = "sspro"
+    gui = Protocol(gui, gui_hit_rate)
+    legacy_scorer = "sspro"

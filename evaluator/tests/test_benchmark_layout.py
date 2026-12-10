@@ -15,6 +15,7 @@ import kinds
 import localization_parsing as P
 import tasks
 from benchmarks import BENCHMARKS, Benchmark, benchmark_for
+from benchmarks.base import Protocol
 from prompts import FAMILIES
 from task_types import TaskType
 
@@ -50,6 +51,15 @@ def test_every_suite_benchmark_has_a_file():
              "TotalText", "SROIE", "IC15", "HierText", "HumanRef", "RefCOCOg",
              "RefCOCOg_val", "RefCOCOg_test", "sspro", "screenspot_v2"}
     assert suite <= set(BENCHMARKS)
+
+
+def test_every_benchmark_names_a_kind_and_scorers_per_protocol():
+    for name, benchmark in BENCHMARKS.items():
+        declared = [benchmark.protocol(p) for p in ("box", "point", "gui")]
+        assert any(declared), name
+        for protocol in filter(None, declared):
+            assert protocol.kind in set(kinds.KINDS.values()), name
+            assert protocol.scorers and all(map(callable, protocol.scorers)), name
 
 
 def test_unknown_dataset_gets_shared_behaviour():
@@ -89,7 +99,7 @@ def test_humanref_keeps_every_box_other_referring_keeps_one():
 def test_a_benchmark_file_can_override_prompt_and_parse(monkeypatch):
     class Custom(Benchmark):
         names = ("Custom",)
-        task = TaskType.DETECTION
+        box = Protocol(kinds.detection)
 
         def prompt(self, entry, family, standard):
             return "custom: " + standard()
@@ -98,7 +108,6 @@ def test_a_benchmark_file_can_override_prompt_and_parse(monkeypatch):
             return {"custom": standard()}
 
     monkeypatch.setitem(BENCHMARKS, "Custom", Custom())
-    monkeypatch.setitem(tasks.DATASET_TASKS, "Custom", TaskType.DETECTION)
     entry = row("Custom", ["cat"])
     assert tasks.build_prompt_for_entry(entry, "qwen").startswith("custom: Locate every instance")
     assert P._parse("cat: [0, 0, 1000, 1000]", entry, "elliot", 10, 10) == {
@@ -119,3 +128,43 @@ def test_a_family_with_its_own_notation_parses_every_kind():
     raw = "<ref>a</ref><box><0><0><500><500></box>"
     for entry in (row("Dense200", ["a"]), row("RefCOCOg_val", ["a"])):
         assert P._parse(raw, entry, "elliot-loc", 100, 100) == {"a": [[0.0, 0.0, 50.0, 50.0]]}
+
+
+class RecordingScorer:
+    """Stands in for the vendored scorers (eval.py) and records each call."""
+
+    def __init__(self):
+        self.calls = []
+
+    def score(self, path, coco_gt=None):
+        self.calls.append((path.name, coco_gt))
+        return {"F1@mean": 0.5}
+
+
+def scored_rows(dataset, protocol):
+    target = [[0.0, 0.0, 10.0, 10.0]]
+    return [dict(row(dataset, ["a"], protocol=protocol), status="ok",
+                 gt={"a": target}, predictions={"a": target})]
+
+
+def test_each_benchmark_runs_the_scorers_its_file_names(tmp_path):
+    import score
+
+    recorder = RecordingScorer()
+    eval_data = Path("/EVAL")
+    coco_box = score.score_group(scored_rows("COCO", "box"), eval_data, tmp_path, recorder)
+    coco_point = score.score_group(scored_rows("COCO", "point"), eval_data, tmp_path, recorder)
+    refcocog = score.score_group(scored_rows("RefCOCOg_val", "box"), eval_data, tmp_path, recorder)
+    dense = score.score_group(scored_rows("Dense200", "box"), eval_data, tmp_path, recorder)
+    assert recorder.calls == [
+        ("box__COCO.answer.jsonl", eval_data / "coco/instances_val2017.json"),
+        ("point__COCO.answer.jsonl", None),
+        ("box__RefCOCOg_val.answer.jsonl", None),
+        ("box__Dense200.answer.jsonl", None),
+    ]
+    assert coco_box == coco_point == dense == {"F1@mean": 0.5}
+    assert refcocog == {"F1@mean": 0.5, "Acc@IoU0.5": 1.0}
+    gui = score.score_group(
+        [dict(r, data_type="text", data_source="web") for r in scored_rows("screenspot_v2", "gui")],
+        eval_data, tmp_path, recorder)
+    assert gui["accuracy"] == 1.0 and len(recorder.calls) == 4

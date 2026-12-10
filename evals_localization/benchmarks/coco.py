@@ -1,12 +1,11 @@
-"""COCO val2017 (Rex-Omni box_eval and point_eval). Boxes are scored with the
-official COCO AP."""
-from task_types import TaskType
+"""COCO val2017 (Rex-Omni box_eval and point_eval)."""
+from kinds import detection, pointing
+from scorers import official_ap, rex_f1
 
-from .base import Benchmark
+from .base import Benchmark, Protocol
 
 
 class COCO(Benchmark):
     names = ("COCO",)
-    task = TaskType.DETECTION
-    box_scorer = "fasteval"
-    official_gt = "coco/instances_val2017.json"
+    box = Protocol(detection, official_ap("coco/instances_val2017.json"))
+    point = Protocol(pointing, rex_f1)

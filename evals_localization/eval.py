@@ -16,10 +16,12 @@ import convert_coco_lvis_to_standard_format as convert_mod # vendored converter
 import sspro_metric as sm                                  # vendored from eagle/Embodied (GUI grounding)
 import tasks as T
 from benchmarks import BENCHMARKS, benchmark_for
+from scorers import official_ap
 
 IOU_SWEEP = [0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95]
-FASTEVAL_DATASETS = {name for name, benchmark in BENCHMARKS.items()   # box eval goes through
-                     if benchmark.box_scorer == "fasteval"}                 # fastevaluate
+# box eval goes through fastevaluate where the benchmark names official_ap for its boxes
+FASTEVAL_DATASETS = {name for name, benchmark in BENCHMARKS.items() if benchmark.box
+                     and any(isinstance(s, official_ap) for s in benchmark.box.scorers)}
 
 
 def load_jsonl(path):
@@ -169,7 +171,7 @@ def score(answers_path, coco_gt=None):
     converter + fastevaluate vs official GT; everything else -> their other_metric."""
     entries = load_jsonl(answers_path)
     ds, task = entries[0]["dataset_name"], entries[0].get("task_name")
-    if benchmark_for(ds).box_scorer == "sspro":
+    if benchmark_for(ds).legacy_scorer == "sspro":
         # basename-keyed group/ui_type mapping from converted_box.jsonl
         mapping = {os.path.basename(e["file_name"]): {"source": e.get("group", ""), "type": e.get("ui_type", "")}
                    for e in load_jsonl(DATA / "ScreenSpot-Pro/converted_box.jsonl")}

@@ -1,10 +1,10 @@
-"""ScreenSpot-v2 GUI grounding: a click on the described element counts when it
-lands inside the element's box."""
-from task_types import TaskType
+"""ScreenSpot-v2 GUI grounding."""
+from kinds import gui
+from scorers import gui_hit_rate
 
-from .base import Benchmark
+from .base import Benchmark, Protocol
 
 
 class ScreenSpotV2(Benchmark):
     names = ("screenspot_v2",)
-    task = TaskType.GUI_POINTING
+    gui = Protocol(gui, gui_hit_rate)
