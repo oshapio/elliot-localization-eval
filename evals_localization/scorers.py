@@ -16,8 +16,6 @@ import contextlib
 import io
 import json
 
-from kinds import gui, referring
-
 
 def _write_jsonl(path, rows):
     with path.open("w", encoding="utf-8") as handle:
@@ -52,9 +50,14 @@ class official_ap:
         return _vendored(rows, ctx, self.path(ctx.eval_data))
 
 
+# kinds/ is imported when a scorer runs: benchmark files import this module while
+# kinds/ is still loading, so a module-level import would be circular.
+
 def accuracy_at_iou05(rows, ctx):
+    from kinds import referring
     return {"Acc@IoU0.5": referring.accuracy(rows)}
 
 
 def gui_hit_rate(rows, ctx):
+    from kinds import gui
     return gui.accuracy(rows)
