@@ -215,6 +215,54 @@ class AdapterTest(unittest.TestCase):
         self.assertIn('first query', calls[0][0][0]['prompt'])
         self.assertIn('second query', calls[0][0][1]['prompt'])
 
+    def test_family_elliot_reads_decimal_answers_like_the_hf_runner(self):
+        eval_root = str(Path(__file__).resolve().parents[2] / "evals_localization")
+        if eval_root not in sys.path:
+            sys.path.insert(0, eval_root)
+        from localization_parsing import _parse
+
+        calls = []
+        answers = ["<think>\n\n</think>\n\ncar: [0.1, 0.2, 0.5, 0.6]\ncar: [0.5, 0.5, 0.9, 0.9]",
+                   "[0.25, 0.5]"]
+
+        class Engine:
+            def __init__(self, **kwargs):
+                pass
+
+            def generate(self, requests, params, use_tqdm):
+                calls.append(params)
+                return [SimpleNamespace(prompt_token_ids=[1], outputs=[SimpleNamespace(
+                    text=text, token_ids=[2], finish_reason="stop")]) for text in answers]
+
+        records = [
+            {'dataset_name': 'COCO', 'benchmark_dataset': 'COCO', 'task_name': 'detection',
+             'benchmark_protocol': 'box', 'categories': ['car']},
+            {'dataset_name': 'COCO', 'benchmark_dataset': 'COCO', 'task_name': 'pointing',
+             'benchmark_protocol': 'point', 'categories': ['car']},
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'a.png'
+            Image.new('RGB', (200, 100)).save(path)
+            for record in records:
+                record['image_file'] = str(path)
+            with patch.dict(sys.modules, {'vllm': SimpleNamespace(
+                LLM=Engine, SamplingParams=lambda **kwargs: kwargs,
+            )}):
+                with self.assertRaises(ValueError):
+                    create_adapter({'model_path': tmp, 'max_model_len': 4096, 'family': 'elliot',
+                                    'output_format': 'native_xyxy_grouped_all_instances_v1'})
+                adapter = create_adapter({'model_path': tmp, 'max_model_len': 4096,
+                                          'family': 'elliot'})
+                results = adapter['predict_batch'](records, ['q1', 'q2'], 64)
+        self.assertTrue(calls[0]['skip_special_tokens'])
+        for record, answer, result in zip(records, answers, results):
+            expected = _parse(answer.split("</think>")[-1].strip(), record, 'elliot', 200, 100)
+            self.assertEqual(result['predictions'], expected)
+            self.assertEqual(result['raw_response'], answer)
+        self.assertEqual(results[0]['predictions'],
+                         {'car': [[20., 20., 100., 60.], [100., 50., 180., 90.]]})
+        self.assertEqual(results[1]['predictions'], {'car': [[50., 50.]]})
+
     def test_opt_in_logprobs_save_the_chosen_token_at_every_position(self):
         calls = []
 

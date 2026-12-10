@@ -67,6 +67,7 @@ release. `elliot_vllm_tp2.json` changes only tensor parallelism. The former
 | `repetition_penalty` | Elliot logits processor | Greedy-generation repetition penalty |
 | `coordinate_max` | spatial decoder | Normalized coordinate-token range, currently `0..1000` |
 | `output_format` | Elliot adapter | Selects the reviewed decoder/prompt suffix; current release uses `mixed_special_xyxy_grouped_all_instances_v2` |
+| `family` | Elliot adapter | Omitted for coordinate-token checkpoints. `elliot` for checkpoints that answer in plain text with decimal 0–1 coordinates (`PROMPT_FAMILY=elliot`): answers are decoded without special tokens and read by that family's parser, as `models.make_elliot` does; takes no `output_format` |
 
 The config does **not** control:
 
