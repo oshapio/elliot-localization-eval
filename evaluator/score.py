@@ -62,13 +62,16 @@ def gui_accuracy(rows):
     }
 
 
+def _benchmark(dataset):
+    """The dataset's benchmark definition (evals_localization/benchmarks/)."""
+    from benchmarks import benchmark_for
+    return benchmark_for(dataset)
+
+
 def official_gt(eval_data, dataset):
     """Resolve official COCO/LVIS ground truth for FastEvaluate."""
-    if dataset == "COCO":
-        return eval_data / "coco" / "instances_val2017.json"
-    if dataset == "LVIS":
-        return eval_data / "missing_annotaitons" / "lvis_v1_val_with_filename2.json"
-    return None
+    relative = _benchmark(dataset).official_gt
+    return eval_data / relative if relative else None
 
 
 def primary_metric(protocol, metrics):
@@ -124,7 +127,15 @@ def diagnostics(rows):
 
 
 def score_group(rows, eval_data, output_dir, scorer):
-    """Score one dataset under one output protocol."""
+    """Score one dataset under one output protocol. The dataset's benchmark
+    (evals_localization/benchmarks/) may score its own way; the shared scorer is
+    _standard_score."""
+    benchmark = _benchmark(rows[0]["benchmark_dataset"])
+    return benchmark.score(rows, lambda: _standard_score(
+        rows, eval_data, output_dir, scorer, benchmark))
+
+
+def _standard_score(rows, eval_data, output_dir, scorer, benchmark):
     protocol = rows[0]["benchmark_protocol"]
     dataset = rows[0]["benchmark_dataset"]
     spec = rows[0].get('evaluation') or {}
@@ -143,7 +154,7 @@ def score_group(rows, eval_data, output_dir, scorer):
     gt_path = official_gt(eval_data, dataset) if protocol == "box" else None
     with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
         metrics = scorer.score(path, coco_gt=gt_path)
-    if protocol == 'box' and dataset.startswith('RefCOCO'):
+    if protocol == 'box' and "Acc@IoU0.5" in benchmark.extra_metrics:
         metrics['Acc@IoU0.5'] = referring_accuracy(rows)
     return metrics
 

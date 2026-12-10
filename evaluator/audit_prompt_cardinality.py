@@ -18,8 +18,20 @@ FORBIDDEN = (
 )
 
 
-def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+def digest(*paths):
+    """SHA256 of one file, or of several files in the given order."""
+    h = hashlib.sha256()
+    for path in paths:
+        h.update(path.read_bytes())
+    return h.hexdigest()
+
+
+def prompt_sources(root):
+    """Every file that decides prompt text, in a fixed order."""
+    loc = root / "evals_localization"
+    return ([loc / "tasks.py", loc / "task_types.py", loc / "output_formats.py"]
+            + sorted((loc / "families").glob("*.py"))
+            + sorted((loc / "benchmarks").glob("*.py")))
 
 
 def main():
@@ -68,7 +80,7 @@ def main():
         for prompt in exact_prompts.values()
     )
 
-    source = root / "evals_localization/tasks.py"
+    sources = prompt_sources(root)
     lines = [
         "# Evaluator prompt cardinality proof", "",
         "**PASS.** The actual benchmark-850 prompt entry point rendered identical text after its hidden answer was replaced by 0, 1, and 20 targets.", "",
@@ -78,7 +90,7 @@ def main():
         "- Rows missing `ALL matching instances`: **0**",
         "- Forbidden legacy singleton wording: **0**",
         f"- Manifest SHA256: `{digest(args.manifest)}`",
-        f"- Prompt source SHA256: `{digest(source)}`", "",
+        f"- Prompt sources SHA256 (tasks.py, task_types.py, output_formats.py, families/, benchmarks/): `{digest(*sources)}`", "",
         "The evaluator receives only task metadata when constructing prompts; answer annotations are not in its allowed prompt-input field set.", "",
         "## Coverage", "",
         "| Family | Protocol | Rows |", "|---|---:|---:|",

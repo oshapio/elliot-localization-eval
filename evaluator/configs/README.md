@@ -71,10 +71,10 @@ release. `elliot_vllm_tp2.json` changes only tensor parallelism. The former
 The config does **not** control:
 
 - benchmark membership or ground truth — the manifest does;
-- prompt wording/family — `evals_localization/tasks.py` and `PROMPT_FAMILY` do;
+- prompt wording/family — `PROMPT_FAMILY` and its file in `evals_localization/families/` do;
 - output `max_new_tokens` or batch size — the Slurm launcher does;
 - number of dataset shards — Slurm's `--ntasks` does;
-- metrics — `score.py` and the manifest's evaluation metadata do.
+- metrics — `score.py`, the benchmark's file in `evals_localization/benchmarks/` and the manifest's evaluation metadata do.
 
 ## Selection and freezing
 

@@ -21,6 +21,40 @@ Localization/grounding evals (Rex-Omni protocol) for Elliot and baseline models.
   `make_sspro_converted_box.py`) and (to come) the model-agnostic inference runner.
 - `notebooks/`, `outputs/` — working area (outputs gitignored).
 
+## Where each part lives
+
+```
+task_types.py        the kinds of question: detection, referring, pointing, OCR, GUI, ...
+families/            how a model is asked, one file per prompt family
+  rex_omni.py        Rex-Omni's own wording (verbatim) and 0-999 tokens
+  qwen.py            Qwen's wording and 0-1000 integers
+  elliot.py          Elliot models asked like a general VLM, 0-1 decimals
+  elliot_loc.py      localization-trained Elliot checkpoints: neutral wording + output format
+benchmarks/          one file per benchmark
+  base.py            what every benchmark has, with the shared behaviour as default
+  coco.py            COCO: detection, official COCO AP
+  humanref.py        HumanRef: keeps every box, its own Rex-Omni/Qwen wording
+  ...
+tasks.py             puts family wording, benchmark and output format together
+output_formats.py    composable output formats (box=..., coords=..., layout=..., tokens=...)
+localization_parsing.py   shared answer parser
+../evaluator/score.py     shared scorers (Rex-Omni, referring accuracy, GUI, ...)
+```
+
+The wording comes from the prompt family, for each task type; a benchmark only
+fills in what is asked (categories, an expression, text items). There are about
+twenty templates in total, not one per benchmark and model.
+
+**A new model**: add `families/<name>.py` with its coordinate convention and its
+wording for each task type, and list it in `families/__init__.py`. Or use
+`elliot-loc` with an output format such as `box=xywh,coords=unit,layout=json`,
+which needs no new wording.
+
+**A new benchmark**: add `benchmarks/<name>.py` with a `Benchmark` class giving
+its dataset names, task type and scorer. Where it differs from the shared
+behaviour, it overrides `prompt()`, `parse()` or `score()` in the same file; each
+receives `standard`, the shared behaviour, to call or replace.
+
 ## Provenance check (2026-07-30)
 
 The Embodied fork's scorers (`eagle/Embodied/evaluation/metrics/`) were diffed
