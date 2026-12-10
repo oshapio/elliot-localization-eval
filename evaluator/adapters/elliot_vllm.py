@@ -70,6 +70,17 @@ def create_adapter(config):
     if output_format not in {"ref_box", "mixed_special_xyxy_grouped_all_instances_v2",
                              "native_xyxy_grouped_all_instances_v1"}:
         raise ValueError(f"Unknown Elliot output_format: {output_format}")
+    # family "elliot": checkpoints that answer in plain text with decimal 0-1
+    # coordinates (prompts/elliot.py). Their answer is read by the prompt family's
+    # parser, as the HF runner does (models.make_elliot), not by a coordinate-token
+    # decoder.
+    family = config.get("family")
+    if family not in (None, "elliot"):
+        raise ValueError(f"Unknown Elliot family: {family}")
+    if family == "elliot" and output_format != "ref_box":
+        raise ValueError("family 'elliot' answers in plain text; it takes no output_format")
+    if family == "elliot":
+        from localization_parsing import _parse
     decoder = decode
     if output_format == "mixed_special_xyxy_grouped_all_instances_v2" or native:
         from decoders.mixed_special import decode as decoder
@@ -111,7 +122,9 @@ def create_adapter(config):
                 "extra_args": {
                     "elliot_repetition_penalty": float(config.get("repetition_penalty", 1.05))
                 },
-                "skip_special_tokens": False,
+                # Coordinate tokens must survive decoding; plain-text answers are
+                # decoded as the HF runner decodes them.
+                "skip_special_tokens": family == "elliot",
             }
             if config.get("return_logprobs", False):
                 sampling["logprobs"] = 1
@@ -145,7 +158,10 @@ def create_adapter(config):
                     **geometry,
                     **confidence,
                     "raw_response": output.text,
-                    "predictions": decoder(
+                    "predictions": _parse(
+                        output.text.split("</think>")[-1].strip(), record, family,
+                        image.width, image.height,
+                    ) if family == "elliot" else decoder(
                         output.text, image.width, image.height,
                         int(config.get("coordinate_max", 1000)),
                         2 if record.get("benchmark_protocol") == "point" else 4,
