@@ -12,6 +12,9 @@ TEMPLATES = {
     TaskType.DETECTION: "Detect {categories}. Output the bounding box coordinates in [x0, y0, x1, y1] format.",
     # Rex referring = its detection template with the expression as category
     TaskType.REFERRING: "Detect {expression}. Output the bounding box coordinates in [x0, y0, x1, y1] format.",
+    # HumanRef: the wording of the completed baseline evaluations
+    TaskType.REFERRING_ALL: ('Detect all people matching "{expression}". Output a separate '
+                             'bounding box in [x0, y0, x1, y1] format for each person.'),
     TaskType.POINTING: "Point to {categories}.",
     TaskType.VISUAL_PROMPTING: (
         "Given reference boxes {visual_prompt} indicating one or more objects, "

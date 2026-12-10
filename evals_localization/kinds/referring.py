@@ -1,9 +1,8 @@
 """Referring: find the region a description refers to (RefCOCO, RefCOCOg, HumanRef).
 
 Asked:   the family's referring wording, with the row's expression.
-Answer:  the first box only, since one region is asked for. A benchmark whose
-         descriptions can match several targets keeps every box
-         (keep_all_boxes, benchmarks/humanref.py).
+Answer:  the first box only, since one region is asked for. Descriptions that
+         can match several targets are their own kind (kinds/referring_all.py).
 Scored:  Rex-Omni F1 over IoU 0.50:0.95 (evaluator/score.py); benchmarks with
          one target per question also report accuracy() below (Acc@IoU0.5).
 """
@@ -18,9 +17,7 @@ def question(entry, family, categories, task):
     return prompts.fill(task, family, expression=categories[0], eval_protocol=True)
 
 
-def parse(raw, entry, task, label, scale, w, h, keep_all_boxes):
-    if keep_all_boxes and entry.get("benchmark_protocol") == "box":
-        return P.labeled_boxes(raw, label, scale, w, h)
+def parse(raw, entry, task, label, scale, w, h):
     return P.first_box(raw, label, scale, w, h)
 
 

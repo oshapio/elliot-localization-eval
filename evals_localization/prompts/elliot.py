@@ -17,6 +17,7 @@ TEMPLATES = {
     TaskType.DETECTION: ("Detect every instance of the following categories: {categories}. Output one line "
                          "per instance in the format label: [x1, y1, x2, y2], with coordinates as {range_text}."),
     TaskType.REFERRING: _REFER,
+    TaskType.REFERRING_ALL: _REFER,   # the wording its completed evaluations used
     TaskType.POINTING: ("Point to each {categories}. Output one [x, y] point per instance, "
                         "with coordinates as {range_text}."),
     TaskType.VISUAL_PROMPTING: (

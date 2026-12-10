@@ -17,5 +17,5 @@ def question(entry, family, categories, task):
     return prompts.fill(task, family, categories=categories, eval_protocol=True)
 
 
-def parse(raw, entry, task, label, scale, w, h, keep_all_boxes):
+def parse(raw, entry, task, label, scale, w, h):
     return P.labeled_points(raw, label, scale, w, h)

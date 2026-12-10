@@ -28,9 +28,6 @@ class Benchmark:
     box = None
     point = None
     gui = None
-    # Referring answers keep their first box only, unless the benchmark has several
-    # targets per question.
-    keep_all_boxes = False
     # The legacy single-process runner (eval.py) scores this benchmark with its
     # own scorer ("sspro": ScreenSpot-Pro's vendored scorer).
     legacy_scorer = None

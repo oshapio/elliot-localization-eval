@@ -128,10 +128,10 @@ def _parse(raw, entry, family, w, h, coordinate_size=None):
     shared parser is _standard_parse."""
     benchmark = benchmarks.benchmark_for(entry.get("dataset_name"))
     return benchmark.parse(raw, entry, family, lambda: _standard_parse(
-        raw, entry, family, w, h, coordinate_size, benchmark.keep_all_boxes))
+        raw, entry, family, w, h, coordinate_size))
 
 
-def _standard_parse(raw, entry, family, w, h, coordinate_size, keep_all_boxes):
+def _standard_parse(raw, entry, family, w, h, coordinate_size):
     """A family that answers in its own notation parses it (prompts/); otherwise
     the kind of question does (kinds/). Boxes the model left unlabeled fall back to
     the sample's first category (elliot never labels; qwen labels via its JSON format)."""
@@ -141,4 +141,4 @@ def _standard_parse(raw, entry, family, w, h, coordinate_size, keep_all_boxes):
     family_parser = prompts.FAMILIES[family].parse_answer
     if family_parser is not None:
         return family_parser(raw, scale, w, h)
-    return T.kind_of(entry, task).parse(raw, entry, task, label, scale, w, h, keep_all_boxes)
+    return T.kind_of(entry, task).parse(raw, entry, task, label, scale, w, h)

@@ -16,5 +16,5 @@ def question(entry, family, categories, task):
                         keypoints=entry.get("keypoint_names"), eval_protocol=True)
 
 
-def parse(raw, entry, task, label, scale, w, h, keep_all_boxes):
+def parse(raw, entry, task, label, scale, w, h):
     return P.labeled_boxes(raw, label, scale, w, h)

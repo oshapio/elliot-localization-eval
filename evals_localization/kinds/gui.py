@@ -19,11 +19,9 @@ def question(entry, family, categories, task):
     return prompts.fill(task, family, expression=categories[0], eval_protocol=True)
 
 
-def parse(raw, entry, task, label, scale, w, h, keep_all_boxes):
+def parse(raw, entry, task, label, scale, w, h):
     if task is TaskType.GUI_POINTING:
         return P.labeled_points(raw, label, scale, w, h)
-    if keep_all_boxes and entry.get("benchmark_protocol") == "box":
-        return P.labeled_boxes(raw, label, scale, w, h)
     return P.first_box(raw, label, scale, w, h)
 
 

@@ -18,6 +18,10 @@ TEMPLATES = {
     TaskType.DETECTION: ('Locate every instance of the following categories: {categories}. Output the '
                          'coordinates in JSON format, with "bbox_2d" and "label" for each instance.'),
     TaskType.REFERRING: _REFER,
+    # HumanRef: the wording of the completed baseline evaluations
+    TaskType.REFERRING_ALL: ('Locate all people matching "{expression}". Return a JSON list '
+                             'with bbox_2d and label for every matching person. Use coordinates '
+                             'from 0 to 1000 and the description as label.'),
     TaskType.POINTING: ("Point to each {categories}. Output one [x, y] point per instance, "
                         "with coordinates as {range_text}."),
     TaskType.VISUAL_PROMPTING: (

@@ -13,10 +13,12 @@ Rex-Omni scorer (evaluator/score.py).
 
 A new kind of question is a new file here, listed below.
 """
-from . import detection, gui, keypoint, ocr, pointing, referring, visual_prompting
+from . import (detection, gui, keypoint, ocr, pointing, referring, referring_all,
+               visual_prompting)
 
 KINDS = {task: kind
-         for kind in (detection, referring, pointing, ocr, gui, keypoint, visual_prompting)
+         for kind in (detection, referring, referring_all, pointing, ocr, gui, keypoint,
+                      visual_prompting)
          for task in kind.TASKS}
 
 

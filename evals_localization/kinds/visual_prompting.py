@@ -17,5 +17,5 @@ def question(entry, family, categories, task):
                         visual_prompt=entry.get("visual_prompt"), eval_protocol=True)
 
 
-def parse(raw, entry, task, label, scale, w, h, keep_all_boxes):
+def parse(raw, entry, task, label, scale, w, h):
     return P.labeled_boxes(raw, label, scale, w, h)

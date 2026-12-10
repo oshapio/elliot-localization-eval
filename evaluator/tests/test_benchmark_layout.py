@@ -76,12 +76,12 @@ def test_benchmark_without_own_wording_uses_family_wording():
         assert tasks.build_prompt_for_entry(entry, name) == expected
 
 
-def test_humanref_wording_lives_in_its_file():
+def test_humanref_asks_for_every_matching_person():
     entry = row("HumanRef", ["the man in red"])
     assert tasks.build_prompt_for_entry(entry, "rex-omni") == (
         'Detect all people matching "the man in red". Output a separate '
         'bounding box in [x0, y0, x1, y1] format for each person.')
-    # Families without HumanRef wording, and its point questions, use the family's.
+    # Each family words "every match" itself; HumanRef only names its targets.
     assert tasks.build_prompt_for_entry(entry, "elliot") == (
         'Locate "the man in red". Return only [x1, y1, x2, y2] with coordinates in '
         'decimal values from 0 to 1.')
@@ -102,7 +102,7 @@ def test_a_benchmark_file_can_override_prompt_and_parse(monkeypatch):
         box = Protocol(kinds.detection)
 
         def prompt(self, entry, family, standard):
-            return "custom: " + standard()
+            return "custom: " + standard()  # a benchmark may still add its own
 
         def parse(self, raw, entry, family, standard):
             return {"custom": standard()}
